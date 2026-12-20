@@ -16,7 +16,7 @@ The information architecture was informed by public product storytelling pattern
 ## Files
 - `index.html` — semantic page, metadata, JSON-LD and interface content.
 - `styles.css` — responsive visual design and interaction states.
-- `script.js` — navigation, interactive data-layer tabs, scroll reveals and active-section states.
+- `script-v2.js` — current navigation, data-layer tabs, 3D scene loading, and scroll-driven editorial chapters.
 - `robots.txt`, `sitemap.xml` — crawler discovery.
 - `llms.txt` — factual organization and product context for AI crawlers.
 
