@@ -9,7 +9,7 @@ The current design is a product-led AgTech brand experience:
 - A SENSOTECH platform story that explains the relationship between ground measurements, remote observations, weather context and AI-assisted interpretation.
 - An accessible interactive data-layer explainer.
 - India-first brand positioning, founder story, FAQ, SEO and structured metadata.
-- Responsive navigation, viewport transitions, keyboard support and reduced-motion handling.
+- Site-wide scroll choreography: full-screen sticky image chapters, staggered section reveals, image parallax, a reading-progress line, active navigation, responsive motion and reduced-motion handling.
 
 The information architecture was informed by public product storytelling patterns from Cropin, CropX, OneSoil and DeHaat. The site uses its own content, visual system and code; it does not copy their proprietary designs or assets.
 
