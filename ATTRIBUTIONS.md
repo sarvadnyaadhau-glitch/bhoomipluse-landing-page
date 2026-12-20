@@ -40,3 +40,9 @@ These four photographs are representative visual references for the explorer car
 ## Founder portrait
 
 - Portrait of Vanshal Adhau supplied directly by the founder for the BHOOMIPLUSE founder profile. The image is used as provided, with a proportional crop to remove the camera timestamp; no synthetic portrait or identity alteration was used.
+
+
+## Scroll-driven field-system video
+
+- User-supplied Google Flow cinematic MP4, shared through Google Drive: https://drive.google.com/file/d/15PXc9W5Jg5pcXnnzSzJMDePtaapWNfXu/view
+- Used as a conceptual visual sequence and scrubbed by page scroll. The clip is not live SENSOTECH farm data, a live satellite map or a measured digital twin.
