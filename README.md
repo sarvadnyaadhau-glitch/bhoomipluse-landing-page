@@ -1,41 +1,37 @@
-# BHOOMIPLUSE Landing Page
+# BHOOMIPLUSE — Official Landing Page
 
-A responsive, editorial-style landing page for BHOOMIPLUSE, an India-focused agricultural technology initiative. The primary product CTA opens the current SENSOTECH web experience.
+Premium, responsive website for BHOOMIPLUSE, an Indian agricultural technology initiative. The primary product CTA opens the current SENSOTECH web experience.
 
-## Design direction
+## Experience direction
 
-The visual direction combines premium agricultural storytelling with a clearer product narrative:
-- Cinematic Indian agricultural photography and a deep forest / lime palette.
-- Strong typography, editorial spacing and a more varied page rhythm.
-- A product-concept preview that explains SENSOTECH's data layers without pretending to show live readings.
-- Explicit separation between soil sensor measurements and satellite observations.
-- Responsive navigation, accessible controls and reduced-motion support.
+The current design is a product-led AgTech brand experience:
+- A split editorial hero with real agricultural photography and a product-direction panel.
+- A SENSOTECH platform story that explains the relationship between ground measurements, remote observations, weather context and AI-assisted interpretation.
+- An accessible interactive data-layer explainer.
+- India-first brand positioning, founder story, FAQ, SEO and structured metadata.
+- Responsive navigation, viewport transitions, keyboard support and reduced-motion handling.
 
-The design was informed by public examples including Cropin, xarvio, DeHaat and the Cultiva Webflow template. The page does not copy their layouts or proprietary assets.
+The information architecture was informed by public product storytelling patterns from Cropin, CropX, OneSoil and DeHaat. The site uses its own content, visual system and code; it does not copy their proprietary designs or assets.
 
 ## Files
-- `index.html` — semantic landing page, metadata, JSON-LD and product concept preview
-- `styles.css` — responsive visual system and interactions
-- `script.js` — accessible mobile navigation and current year
-- `robots.txt` and `sitemap.xml` — crawler discovery
-- `llms.txt` — concise, factual organization and product context for AI crawlers
+- `index.html` — semantic page, metadata, JSON-LD and interface content.
+- `styles.css` — responsive visual design and interaction states.
+- `script.js` — navigation, interactive data-layer tabs, scroll reveals and active-section states.
+- `robots.txt`, `sitemap.xml` — crawler discovery.
+- `llms.txt` — factual organization and product context for AI crawlers.
 
-## Deploy with Cloudflare Pages
-1. Create a Pages project and connect this repository.
-2. Framework preset: **None**.
-3. Build command: leave blank.
-4. Build output directory: `.` (repository root).
-5. After the first successful deployment, add `bhoomipluse.com` as a custom domain in the Pages project and follow Cloudflare's DNS instructions.
+## Cloudflare Pages
+- Framework preset: None.
+- Build command: blank.
+- Build output directory: `.` (repository root).
+- Custom domain: `bhoomipluse.com`.
 
-The canonical URL and sitemap currently use `https://bhoomipluse.com/`. Confirm the custom domain and HTTPS are active before submitting the sitemap to search engines.
-
-## Content accuracy
-SENSOTECH is described as an evolving platform. The product preview is explicitly illustrative and contains no fabricated live values, farm readings, model confidence scores or customer metrics. Satellite imagery is not presented as a direct measurement of soil NPK, pH or EC. Add verified public contact details and validated metrics only after review.
+## Accuracy and trust
+SENSOTECH is described as an evolving platform. All interface visuals are illustrative and do not display fabricated readings, customer numbers, model confidence scores or performance claims. Satellite imagery is not presented as a direct measurement of soil NPK, pH or EC. Add only verified public contacts and validated claims.
 
 ## Photography credits
-The site uses three illustrative editorial photographs from Unsplash, linked from the page:
 - EqualStock — Indian farmer in an agricultural field near Nagpur, Maharashtra.
-- Pranav Gavali — young seedling emerging from dark soil.
 - Zoshua Colah — agricultural landscape near Kusur, Pune district, Maharashtra.
+- Pranav Gavali — young seedling emerging from dark soil.
 
-Photos are used under the Unsplash License. They are representative editorial imagery, not photographs of BHOOMIPLUSE customers, staff, or SENSOTECH sensor test results.
+Photographs are used under the Unsplash License and are representative editorial imagery, not photographs of BHOOMIPLUSE customers, staff or SENSOTECH field tests.
