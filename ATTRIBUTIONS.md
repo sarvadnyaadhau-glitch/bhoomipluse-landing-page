@@ -25,3 +25,13 @@ Photographs are representative editorial imagery. They are not BHOOMIPLUSE custo
 - Bernd Dittrich, "An aerial view of a farm field and a road" — Unsplash License. Source: https://unsplash.com/photos/an-aerial-view-of-a-farm-field-and-a-road-3tJbi85YMMk
 
 These are representative photographs and remote-sensing examples. They are not BHOOMIPLUSE customer farms, SENSOTECH field-test images or screenshots of the SENSOTECH application. The phone image is not a SENSOTECH UI capture.
+
+
+## Four-source explorer photographs
+
+- USDA NRCS Texas, "Farmer Tommy Henderson inserts a soil pressure probe in a dryland wheat field" — Creative Commons Attribution 2.0 (CC BY 2.0). Source: https://commons.wikimedia.org/wiki/File:Byers,_Texas_farmer_Tommy_Henderson_inserts_a_soil_pressure_probe_in_his_no-till_dryland_wheat_field_to_test_how_loose_his_soils_are_and_for_soil_moisture._The_full_length_of_this_two_foot_probe_easily_goes_into_the_soil._(25091239596).jpg · License: https://creativecommons.org/licenses/by/2.0/
+- Goran Jaksic, "Aerial view of agricultural fields with diverse crops" — Unsplash License. Source: https://unsplash.com/photos/aerial-view-of-agricultural-fields-with-diverse-crops-l1ZU0DZ7SHw
+- Zoshua Colah, "Rain cloud over Daulatabad farmlands" — Unsplash License. Source: https://unsplash.com/photos/rain-cloud-over-daulatabad-farmlands-YGvscNn3Vb8
+- Portraits of Modern Dairy, "Reviewing farm data on a laptop" — Unsplash License. Source: https://unsplash.com/photos/reviewing-farm-data-on-a-laptop-TNgegEnZaJA
+
+These four photographs are representative visual references for the explorer cards. The aerial field photograph is not a satellite product, the weather photograph is not a forecast, and the farm-data workspace is not a live SENSOTECH screen or AI output.
