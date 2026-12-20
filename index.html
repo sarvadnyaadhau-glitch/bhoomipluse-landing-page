@@ -45,19 +45,7 @@
     ]
   }
   </script>
-<style id="field-flow-scroll-style">
-.experience-video{position:absolute;z-index:1;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#102319;pointer-events:none;opacity:0;transition:opacity .45s ease}
-.experience-section.has-video .experience-video{opacity:1}
-.experience-section.has-video .experience-fallback{opacity:0}
-.experience-section.video-error .experience-video{display:none}
-.experience-section.video-error .experience-fallback{opacity:.92}
-.experience-section.is-static .experience-video{display:none}
-.experience-section.is-static .experience-fallback{opacity:.92}
-.experience-scene:after{z-index:2}
-.scene-topline,.scene-labels,.scene-footnote{z-index:4}
-@media(max-width:760px){.experience-video{object-position:center}}
-@media(prefers-reduced-motion:reduce){.experience-video{transition:none!important}.experience-section.has-video .experience-video{opacity:0}.experience-section.has-video .experience-fallback{opacity:.92}}
-</style>
+
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__fill"></span></div>
@@ -407,99 +395,6 @@
   </footer>
 
   <script src="/script-v2.js" defer></script>
-<script id="field-flow-scroll-controller">
-(() => {
-  const section = document.getElementById('experience');
-  const stage = document.getElementById('experience-stage');
-  const video = document.getElementById('experience-video');
-  if (!section || !stage || !video) return;
 
-  const steps = [...section.querySelectorAll('.experience-step')];
-  const labels = [...section.querySelectorAll('[data-scene-label]')];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-  const staticMode = reducedMotion || saveData;
-  let progress = 0;
-  let lastProgress = -1;
-  let requested = false;
-  let frame = 0;
-
-  const syncVideo = () => {
-    if (staticMode || video.readyState < 1 || !Number.isFinite(video.duration) || video.duration <= 0 || video.seeking) return;
-    const target = Math.max(0, Math.min(video.duration - 0.035, progress * video.duration));
-    if (Math.abs(video.currentTime - target) > 0.055) {
-      try { video.currentTime = target; } catch (_) {}
-    }
-  };
-
-  const update = () => {
-    frame = 0;
-    const rect = stage.getBoundingClientRect();
-    const range = Math.max(1, rect.height - window.innerHeight * 0.48);
-    const next = Math.max(0, Math.min(1, (window.innerHeight * 0.55 - rect.top) / range));
-    if (Math.abs(next - lastProgress) < 0.0015) return;
-    progress = next;
-    lastProgress = next;
-
-    const activeIndex = Math.min(steps.length - 1, Math.floor(Math.min(progress, 0.9999) * steps.length));
-    steps.forEach((step, index) => {
-      const active = index === activeIndex;
-      step.classList.toggle('is-active', active);
-      if (active) step.setAttribute('aria-current', 'step');
-      else step.removeAttribute('aria-current');
-    });
-    labels.forEach((label, index) => label.classList.toggle('is-active', index === activeIndex));
-    syncVideo();
-  };
-
-  const schedule = () => {
-    if (!frame) frame = window.requestAnimationFrame(update);
-  };
-
-  const loadVideo = () => {
-    if (requested || staticMode) return;
-    const source = video.dataset.streamSrc;
-    if (!source) {
-      section.classList.add('video-error');
-      return;
-    }
-    requested = true;
-    video.preload = 'auto';
-    video.addEventListener('loadedmetadata', syncVideo);
-    video.addEventListener('loadeddata', () => {
-      section.classList.add('has-video');
-      video.pause();
-      syncVideo();
-    }, { once: true });
-    video.addEventListener('seeked', syncVideo);
-    video.addEventListener('error', () => {
-      section.classList.add('video-error');
-      section.classList.remove('has-video');
-    }, { once: true });
-    video.src = source;
-    video.load();
-  };
-
-  if (staticMode) {
-    section.classList.add('is-static');
-    const mode = section.querySelector('.scene-topline span:last-child');
-    if (mode) mode.textContent = 'STATIC VIEW';
-  } else if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      loadVideo();
-      observer.disconnect();
-    }, { rootMargin: '900px 0px' });
-    observer.observe(section);
-  } else {
-    loadVideo();
-  }
-
-  update();
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule, { passive: true });
-  video.addEventListener('loadedmetadata', syncVideo);
-})();
-</script>
 </body>
 </html>
