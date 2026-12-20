@@ -20,3 +20,11 @@ The canonical URL and sitemap currently use `https://bhoomipluse.com/`. Confirm 
 
 ## Content accuracy
 This site describes SENSOTECH as an evolving platform. It does not claim that every planned data source or capability is live, nor that satellite imagery directly measures soil NPK, pH or EC. Add verified public contact details and any validated metrics only after review.
+
+## Photography credits
+The site uses three illustrative editorial photographs from Unsplash, each linked in the page:
+- EqualStock — Indian farmer in a field near Nagpur, Maharashtra.
+- Pranav Gavali — young seedling emerging from dark soil.
+- Zoshua Colah — agricultural landscape near Kusur, Pune district, Maharashtra.
+
+Photos are used under the Unsplash License. They are representative editorial imagery, not photographs of BHOOMIPLUSE customers, staff, or SENSOTECH sensor test results.
