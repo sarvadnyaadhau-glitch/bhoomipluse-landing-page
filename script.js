@@ -36,6 +36,8 @@
     const headerObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         siteHeader.classList.toggle('site-header--over-banner', entry.isIntersecting);
+        const progressTrack = document.querySelector('.scroll-progress');
+        if (progressTrack) progressTrack.classList.toggle('scroll-progress--on-dark', entry.isIntersecting);
       });
     }, { threshold: 0 });
     siteHeader.classList.add('site-header--over-banner');
@@ -137,6 +139,7 @@
     { selector: '.section-label', from: 'left' },
     { selector: '.manifesto-grid > *', stagger: true },
     { selector: '.platform-showcase > *', from: 'right' },
+    { selector: '.panel-list .panel-item', stagger: true },
     { selector: '.intelligence-heading > *', stagger: true },
     { selector: '.intelligence-tabs .intel-tab', stagger: true },
     { selector: '.intel-detail', from: 'right' },
@@ -151,7 +154,8 @@
     { selector: '.faq-grid > *', stagger: true },
     { selector: '.faq-list details', stagger: true },
     { selector: '.closing-content > *', stagger: true },
-    { selector: '.footer-top > *', stagger: true }
+    { selector: '.footer-top > *', stagger: true },
+    { selector: '.footer-bottom > *', stagger: true }
   ];
 
   const revealElements = new Set();
