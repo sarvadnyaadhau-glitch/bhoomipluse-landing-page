@@ -11,7 +11,6 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preconnect" href="https://dl.polyhaven.org">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
@@ -40,6 +39,7 @@
         {"@type":"Question","name":"What is SENSOTECH?","acceptedAnswer":{"@type":"Answer","text":"SENSOTECH is an evolving AI-powered soil and farm intelligence platform being developed by BHOOMIPLUSE. It brings together available soil-sensor readings, satellite observations, weather context and AI-assisted analysis."}},
         {"@type":"Question","name":"Can I try SENSOTECH?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the Try SENSOTECH button to open the current web experience."}},
         {"@type":"Question","name":"Does satellite imagery directly measure soil NPK or pH?","acceptedAnswer":{"@type":"Answer","text":"No. Satellite imagery can help observe vegetation and field patterns, but it does not directly measure soil NPK, pH or electrical conductivity. These parameters require suitable ground measurements or validated methods."}},
+        {"@type":"Question","name":"Is the 3D field visualization live SENSOTECH data?","acceptedAnswer":{"@type":"Answer","text":"No. The 3D scene is a conceptual illustration of how different information layers can relate. It does not show live farm readings, a farm-specific satellite map or the final SENSOTECH hardware design."}},
         {"@type":"Question","name":"Who founded BHOOMIPLUSE?","acceptedAnswer":{"@type":"Answer","text":"BHOOMIPLUSE was founded by Vanshal Adhau."}}
       ]}
     ]
@@ -59,7 +59,8 @@
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a href="#platform">Platform</a>
-        <a href="#intelligence">How it works</a>
+        <a href="#experience">Experience</a>
+        <a href="#intelligence">Intelligence</a>
         <a href="#field-stories">In the field</a>
         <a href="#india">Our focus</a>
         <a href="#founder">Founder</a>
@@ -180,9 +181,54 @@
       </div>
     </section>
 
+
+    <section class="experience-section section-pad" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-label"><span>02 / The intelligence loop</span><span>Scroll to move through the field</span></div>
+        <div class="experience-intro">
+          <div><p class="kicker kicker-light">One field · Multiple signals</p><h2 id="experience-title">From the field<br><em>to better context.</em></h2></div>
+          <p>Farm intelligence is not one number. It is the careful connection of what can be measured on the ground, observed from above, understood through local conditions and interpreted with evidence.</p>
+        </div>
+        <div class="experience-stage" id="experience-stage">
+          <div class="experience-visual">
+            <div class="experience-scene" aria-hidden="true">
+              <svg class="experience-fallback" viewBox="0 0 900 620" role="presentation" focusable="false">
+                <defs>
+                  <linearGradient id="fieldTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78965c"/><stop offset="1" stop-color="#304f35"/></linearGradient>
+                  <linearGradient id="soilTop" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#936c49"/><stop offset="1" stop-color="#503b2b"/></linearGradient>
+                  <linearGradient id="soilDeep" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b382b"/><stop offset="1" stop-color="#2c2b22"/></linearGradient>
+                </defs>
+                <ellipse cx="455" cy="490" rx="360" ry="70" fill="#0b1912" opacity=".28"/>
+                <path d="M92 270 448 96 818 274 455 468Z" fill="url(#fieldTop)" stroke="#b6c98b" stroke-opacity=".35" stroke-width="2"/>
+                <path d="M92 270 455 468 455 548 92 350Z" fill="url(#soilTop)"/><path d="M455 468 818 274 818 354 455 548Z" fill="url(#soilDeep)"/>
+                <path d="M92 310 455 509 818 314M92 335 455 533 818 338" fill="none" stroke="#d3a06b" stroke-opacity=".34" stroke-width="3"/>
+                <g fill="none" stroke="#c9d99b" stroke-opacity=".42" stroke-width="2"><path d="M150 275 493 108M208 306 553 137M270 339 616 169M333 373 680 201M398 407 742 236"/><path d="M170 230 532 410M250 191 608 372M332 152 688 333M415 114 762 294"/></g>
+                <g stroke="#c8d99a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M280 250q-10-46-33-58m33 58q12-40 37-52M405 314q-8-48-32-61m32 61q13-40 37-52M553 246q-8-43-29-57m29 57q13-38 36-50M674 303q-7-42-30-57m30 57q14-36 38-49"/></g>
+                <g fill="#a9c27d"><ellipse cx="246" cy="190" rx="15" ry="7" transform="rotate(28 246 190)"/><ellipse cx="320" cy="196" rx="15" ry="7" transform="rotate(-28 320 196)"/><ellipse cx="373" cy="253" rx="15" ry="7" transform="rotate(28 373 253)"/><ellipse cx="441" cy="262" rx="15" ry="7" transform="rotate(-28 441 262)"/><ellipse cx="524" cy="190" rx="15" ry="7" transform="rotate(28 524 190)"/><ellipse cx="590" cy="196" rx="15" ry="7" transform="rotate(-28 590 196)"/><ellipse cx="645" cy="244" rx="15" ry="7" transform="rotate(28 645 244)"/><ellipse cx="710" cy="251" rx="15" ry="7" transform="rotate(-28 710 251)"/></g>
+                <g transform="translate(455 310)"><rect x="-7" y="-155" width="14" height="210" rx="7" fill="#d8ddd0"/><rect x="-12" y="-164" width="24" height="18" rx="5" fill="#e8eadd"/><circle cy="-74" r="27" fill="none" stroke="#d4e6a2" stroke-width="3" opacity=".8"/><circle cy="-74" r="44" fill="none" stroke="#d4e6a2" stroke-width="2" opacity=".3"/></g>
+                <path d="M670 104q28-32 56 0 40-26 65 14 38 5 30 39H648q-13-31 22-53Z" fill="#dfe8d5" opacity=".8"/><path d="m698 168-7 24m43-24-7 24m42-24-7 24" stroke="#b6d8db" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="720" cy="340" r="24" fill="#c6df70" opacity=".9"/><circle cx="720" cy="340" r="44" fill="none" stroke="#c6df70" stroke-width="2" opacity=".42"/>
+              </svg>
+              <canvas id="farm-canvas" aria-hidden="true"></canvas>
+              <div class="scene-topline"><span>FIELD SYSTEM / 3D STUDY</span><span>SCROLL-DRIVEN</span></div>
+              <div class="scene-labels"><span class="is-active" data-scene-label="0">01 / GROUND</span><span data-scene-label="1">02 / SATELLITE</span><span data-scene-label="2">03 / WEATHER</span><span data-scene-label="3">04 / AI</span></div>
+              <div class="scene-footnote"><span class="scene-pulse"></span>CONCEPTUAL VISUALIZATION · NOT LIVE FARM DATA</div>
+            </div>
+          </div>
+          <ol class="experience-steps" aria-label="How SENSOTECH connects farm information">
+            <li class="experience-step is-active" data-scene-step="0" aria-current="step"><span class="experience-step-index">01 <i></i> GROUND MEASUREMENTS</span><h3>Start with what<br><em>can be measured.</em></h3><p>Suitable connected sensors can provide selected readings from the field. Reading quality depends on the sensor, installation, calibration and field conditions.</p><span class="experience-step-foot">MEASURED AT THE FIELD · WHEN AVAILABLE</span></li>
+            <li class="experience-step" data-scene-step="1"><span class="experience-step-index">02 <i></i> SATELLITE OBSERVATION</span><h3>See patterns<br><em>across the surface.</em></h3><p>Satellite observations help track vegetation and field changes over time. They can point to areas for attention; they are not direct soil nutrient, pH or EC measurements.</p><span class="experience-step-foot">OBSERVED REMOTELY · DATE AND RESOLUTION MATTER</span></li>
+            <li class="experience-step" data-scene-step="2"><span class="experience-step-index">03 <i></i> LOCAL WEATHER</span><h3>Add the conditions<br><em>around the crop.</em></h3><p>Location-based weather information adds context for rainfall, temperature and changing conditions. Forecast time, location and uncertainty matter.</p><span class="experience-step-foot">WEATHER CONTEXT · LOCATION-SPECIFIC</span></li>
+            <li class="experience-step" data-scene-step="3"><span class="experience-step-index">04 <i></i> AI-ASSISTED ANALYSIS</span><h3>Connect the evidence.<br><em>Keep its limits visible.</em></h3><p>SENSOTECH is being developed to bring available signals into one view and support interpretation—without presenting estimates as measured facts or filling gaps with invented readings.</p><a class="experience-step-link" href="https://sensotech.pages.dev/" target="_blank" rel="noopener noreferrer">Explore the current SENSOTECH experience <span aria-hidden="true">↗</span></a></li>
+          </ol>
+        </div>
+        <p class="experience-disclaimer">The 3D scene is an original conceptual illustration of the information layers. It is not a live satellite map, a farm-specific digital twin, a final sensor design or a display of real measurements.</p>
+      </div>
+    </section>
+
     <section class="intelligence-section section-pad" id="intelligence">
       <div class="container">
-        <div class="section-label"><span>02 / How it works</span><span>Four sources, with distinct roles</span></div>
+        <div class="section-label"><span>03 / How it works</span><span>Four sources, with distinct roles</span></div>
         <div class="intelligence-heading"><h2>Four sources of<br><em>field information.</em></h2><p>Each source has a different role. SENSOTECH is being developed to keep ground measurements, satellite observations and weather context distinct, then use available evidence to support interpretation.</p></div>
         <div class="intelligence-layout">
           <div class="intelligence-tabs" role="tablist" aria-label="SENSOTECH data layers">
@@ -233,7 +279,7 @@
 
     <section class="field-gallery section-pad" id="field-stories">
       <div class="container">
-        <div class="section-label"><span>03 / In the field</span><span>Agriculture varies from field to field</span></div>
+        <div class="section-label"><span>04 / In the field</span><span>Agriculture varies from field to field</span></div>
         <div class="gallery-heading"><h2>Field conditions<br><em>shape decisions.</em></h2><p>These photographs show the agricultural settings that inform our work. They are representative editorial images, not SENSOTECH test sites or customer farms.</p></div>
         <div class="gallery-grid">
           <figure class="gallery-card gallery-card-main">
@@ -257,7 +303,7 @@
 
     <section class="india-section section-pad" id="india">
       <div class="container">
-        <div class="section-label"><span>04 / Our focus</span><span>Built in India · Grounded in the field</span></div>
+        <div class="section-label"><span>05 / Our focus</span><span>Built in India · Grounded in the field</span></div>
         <div class="india-grid">
           <div class="india-image">
             <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=1500&q=85" alt="Rows of green crops across a cultivated agricultural field" loading="lazy" decoding="async">
@@ -269,19 +315,34 @@
       </div>
     </section>
 
+
     <section class="founder-section section-pad" id="founder">
       <div class="container">
-        <div class="section-label"><span>05 / The founder</span><span>The person behind the work</span></div>
+        <div class="section-label"><span>06 / The founder</span><span>A founder-led agricultural technology initiative</span></div>
         <div class="founder-grid">
-          <div class="founder-monogram"><span>VA</span><small>FOUNDER<br>BHOOMIPLUSE</small></div>
-          <div class="founder-content"><p class="kicker">A builder's mission</p><h2>Vanshal <em>Adhau</em></h2><p class="founder-position">Founder, BHOOMIPLUSE</p><p>Vanshal Adhau founded BHOOMIPLUSE to explore how technology can help address practical problems in agriculture. The work focuses on building and testing tools that make agricultural information more useful.</p><p class="founder-principle">Working principle: build with purpose, test in the field and improve with evidence.</p></div>
+          <div class="founder-monogram" aria-label="Vanshal Adhau, founder of BHOOMIPLUSE"><span>VA</span><small>FOUNDER<br>BHOOMIPLUSE</small><div class="founder-mark-line" aria-hidden="true"></div><span class="founder-coordinate" aria-hidden="true">INDIA / FIELD SYSTEMS</span></div>
+          <div class="founder-content">
+            <p class="kicker">The person behind the work</p><h2>Vanshal <em>Adhau.</em></h2><p class="founder-position">Founder, BHOOMIPLUSE</p>
+            <p class="founder-lede">Building technology that helps make agricultural information easier to understand—and easier to question.</p>
+            <p>Vanshal Adhau founded BHOOMIPLUSE with a focus on practical technology for agriculture. Through SENSOTECH, the work explores how ground measurements, satellite observations, local weather and AI-assisted analysis can come together without losing the meaning or limitations of each source.</p>
+            <div class="founder-principle"><span>BUILD PRINCIPLE</span><b>Show where an insight comes from. Be clear about what is measured, what is observed and what is still uncertain.</b></div>
+            <a class="inline-link" href="https://sensotech.pages.dev/" target="_blank" rel="noopener noreferrer">Explore what we are building <span>↗</span></a>
+          </div>
+        </div>
+        <div class="founder-approach">
+          <div class="founder-approach-intro"><p class="kicker">How the work moves</p><h3>From questions<br>to <em>evidence.</em></h3><p>This is the working approach behind the project—not a list of claimed awards or dated milestones.</p></div>
+          <ol class="founder-timeline">
+            <li><span>01</span><div><b>Start with the field</b><p>Understand the decision a farmer needs to make and the local context behind it.</p></div></li>
+            <li><span>02</span><div><b>Build the connected view</b><p>Bring relevant soil, satellite and weather information into a clearer product experience.</p></div></li>
+            <li><span>03</span><div><b>Validate before claiming</b><p>Test readings and recommendations against suitable evidence, then improve what does not hold up.</p></div></li>
+          </ol>
         </div>
       </div>
     </section>
 
     <section class="faq-section section-pad" id="faq">
       <div class="container">
-        <div class="section-label"><span>06 / Questions</span><span>Questions and answers</span></div>
+        <div class="section-label"><span>07 / Questions</span><span>Questions and answers</span></div>
         <div class="faq-grid">
           <div><p class="kicker">Before you explore</p><h2>About<br><em>BHOOMIPLUSE and SENSOTECH</em></h2></div>
           <div class="faq-list">
@@ -289,6 +350,7 @@
             <details><summary>What is SENSOTECH?<span>+</span></summary><p>SENSOTECH is an evolving AI-powered soil and farm intelligence platform being developed by BHOOMIPLUSE. It brings together available soil-sensor readings, satellite observations, weather context and AI-assisted analysis.</p></details>
             <details><summary>Can I try SENSOTECH?<span>+</span></summary><p>Yes. Use any “Try SENSOTECH” link on this page to open the current web experience.</p></details>
             <details><summary>Does satellite imagery directly measure soil NPK or pH?<span>+</span></summary><p>No. Satellite imagery can help observe vegetation and field patterns, but it does not directly measure soil NPK, pH or electrical conductivity. These parameters require suitable ground measurements or validated methods.</p></details>
+            <details><summary>Is the 3D field visualization live SENSOTECH data?<span>+</span></summary><p>No. The 3D scene is a conceptual illustration of how different information layers can relate. It does not show live farm readings, a farm-specific satellite map or the final SENSOTECH hardware design.</p></details>
             <details><summary>Who founded BHOOMIPLUSE?<span>+</span></summary><p>BHOOMIPLUSE was founded by Vanshal Adhau.</p></details>
           </div>
         </div>
