@@ -465,7 +465,7 @@ function buildScene(root, mode) {
   addSoilTextures(soilMaterials,root);
 
   const rootMaterial = makeMaterial("#e1c69c",0.92,{transparent:true,opacity:0.9});
-  const rows = mode === "cutaway" ? [-0.9,0.35,1.4] : [-1.55,-0.55,0.45,1.35];
+  const rows = mode === "cutaway" ? [-0.9,0.35,depth/2-0.16] : [-1.55,-0.55,0.45,depth/2-0.18];
   const exposedRootFace = depth / 2 + 0.035;
   rows.forEach((z,row)=>{
     const count=mode==="cutaway"?5:7;
