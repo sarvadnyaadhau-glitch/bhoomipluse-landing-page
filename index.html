@@ -79,11 +79,13 @@
         </div>
 
         <div class="hero-visual">
-          <div class="hero-photo">
-            <img src="https://images.unsplash.com/photo-1707811179851-c1f93698ad46?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=85&w=1800" alt="An Indian farmer standing in a green agricultural field and holding a young plant" fetchpriority="high" decoding="async">
-            <div class="photo-gradient"></div>
-            <div class="photo-caption"><span>FIELD NOTES / 001</span><span>THE PEOPLE BEHIND THE LAND</span></div>
-            <a class="photo-credit" href="https://unsplash.com/photos/a-woman-standing-in-a-field-holding-a-plant-Q_qU3YDaPLA" target="_blank" rel="noopener noreferrer">Photo: EqualStock / Unsplash ↗</a>
+          <div class="hero-photo hero-3d-frame" data-three-scene="farm" aria-label="Interactive 3D cutaway of an agricultural field with crop roots, soil layers and a soil sensor">
+            <canvas id="hero-farm-canvas" aria-label="3D agricultural field cutaway showing crop roots and a connected soil sensor"></canvas>
+            <div class="scene-grid-glow" aria-hidden="true"></div>
+            <div class="scene-callout scene-callout-top"><span class="callout-pulse"></span> FIELD INTELLIGENCE / 3D</div>
+            <div class="scene-callout scene-callout-bottom"><b>01</b><span>ROOT ZONE<br><small>SOIL + SENSOR</small></span></div>
+            <div class="photo-caption"><span>INTERACTIVE FIELD MODEL</span><span>DRAG YOUR POINTER TO EXPLORE</span></div>
+            <p class="scene-fallback-note" hidden>3D preview is unavailable in this browser. The SENSOTECH platform remains accessible below.</p>
           </div>
           <div class="hero-floating-card">
             <div class="floating-top"><span class="floating-logo">S</span><span>SENSOTECH / FIELD INTELLIGENCE</span><span class="floating-dot"></span></div>
@@ -108,11 +110,11 @@
           <div class="manifesto-copy"><p class="manifesto-lede">SENSOTECH is our first step towards making field information easier to understand.</p><p>It is an evolving soil and farm intelligence platform being developed to connect ground sensor readings, satellite observations and local weather context — with AI-assisted analysis shaped by the information available for each field.</p><a class="inline-link" href="https://sensotech.pages.dev/" target="_blank" rel="noopener noreferrer">See SENSOTECH in action <span>↗</span></a></div>
         </div>
         <div class="platform-showcase">
-          <div class="showcase-image">
-            <img src="https://images.unsplash.com/photo-1774695475379-88e1351e4922?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=85&w=1800" alt="Aerial view of green agricultural fields and forested landscape near Kusur, Pune district, Maharashtra" loading="lazy" decoding="async">
-            <div class="showcase-image-shade"></div>
-            <div class="image-annotation"><span>FIELD VIEW / 01</span><b>Observe patterns.<br>Understand change.</b></div>
-            <a class="photo-credit" href="https://unsplash.com/photos/lush-green-agricultural-fields-and-dense-forest-viewed-from-above-olnbWq2kgOs" target="_blank" rel="noopener noreferrer">Photo: Zoshua Colah / Unsplash ↗</a>
+          <div class="showcase-image soil-3d-frame" data-three-scene="cutaway" aria-label="3D soil cross-section with crop roots, sensor probe and underground soil strata">
+            <canvas id="soil-cutaway-canvas" aria-label="3D soil cross-section showing root networks and soil sensor probe"></canvas>
+            <div class="scene-grid-glow" aria-hidden="true"></div>
+            <div class="soil-scene-label"><span>BELOW THE SURFACE</span><b>THE ROOT ZONE, REVEALED.</b></div>
+            <p class="scene-fallback-note" hidden>3D preview is unavailable in this browser.</p>
           </div>
           <div class="showcase-panel">
             <div class="panel-top"><span>THE SENSOTECH APPROACH</span><span class="panel-number">01—04</span></div>
@@ -236,6 +238,6 @@
     <div class="container footer-bottom"><span>© <span id="year">2026</span> BHOOMIPLUSE. All rights reserved.</span><span>Built with purpose.</span><a href="#home">BACK TO TOP ↑</a></div>
   </footer>
 
-  <script src="/script.js" defer></script>
+  <script type="module" src="/scene.js"></script>\n  <script src="/script.js" defer></script>
 </body>
 </html>
