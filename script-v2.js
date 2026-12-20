@@ -189,25 +189,35 @@
 
   // One lightweight scroll loop drives page progress and image depth effects.
 
-  // Progressive enhancement: load the 3D field scene only near its section.
-  // A static SVG fallback remains for Save-Data, reduced-motion and WebGL failures.
+  // Google Flow cinematic clip: scroll progress scrubs its 10-second timeline.
+  // The visual is conceptual; the four chapter descriptions remain the explanatory source.
   const farmExperience = document.getElementById('experience');
   const farmStage = document.getElementById('experience-stage');
-  const farmCanvas = document.getElementById('farm-canvas');
+  const farmVideo = document.getElementById('experience-video');
   const farmSteps = [...document.querySelectorAll('.experience-step')];
   const farmLabels = [...document.querySelectorAll('[data-scene-label]')];
-  let farmSceneApi = null;
-  let farmSceneRequested = false;
   let farmLastProgress = -1;
+  let farmVideoProgress = 0;
+  let farmVideoRequested = false;
   const farmSaveData = Boolean(navigator.connection && navigator.connection.saveData);
   const farmStaticMode = reduceMotionQuery.matches || farmSaveData;
+
+  const syncFieldVideo = progress => {
+    farmVideoProgress = Math.max(0, Math.min(1, progress));
+    if (!farmVideo || farmStaticMode || farmVideo.readyState < 1 || !Number.isFinite(farmVideo.duration) || farmVideo.duration <= 0) return;
+    if (farmVideo.seeking) return;
+    const targetTime = Math.min(farmVideo.duration - 0.035, farmVideoProgress * farmVideo.duration);
+    if (Math.abs(farmVideo.currentTime - targetTime) > 0.055) {
+      try { farmVideo.currentTime = Math.max(0, targetTime); } catch (_) {}
+    }
+  };
 
   const updateFarmSceneProgress = () => {
     if (!farmStage || !farmSteps.length) return;
     const rect = farmStage.getBoundingClientRect();
     const range = Math.max(1, rect.height - window.innerHeight * 0.48);
     const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.55 - rect.top) / range));
-    if (Math.abs(progress - farmLastProgress) < 0.002) return;
+    if (Math.abs(progress - farmLastProgress) < 0.0015) return;
     farmLastProgress = progress;
     const activeIndex = Math.min(farmSteps.length - 1, Math.floor(Math.min(progress, 0.9999) * farmSteps.length));
     farmSteps.forEach((step, index) => {
@@ -217,42 +227,50 @@
       else step.removeAttribute('aria-current');
     });
     farmLabels.forEach((label, index) => label.classList.toggle('is-active', index === activeIndex));
-    if (farmSceneApi) farmSceneApi.setProgress(progress);
+    syncFieldVideo(progress);
   };
 
-  const startFarmScene = () => {
-    if (farmSceneRequested || !farmCanvas || farmStaticMode) return;
-    farmSceneRequested = true;
-    import('./farm-scene.js')
-      .then(module => {
-        farmSceneApi = module.createFarmScene(farmCanvas);
-        if (farmSceneApi && farmExperience) farmExperience.classList.add('has-3d');
-        else if (farmExperience) farmExperience.classList.add('is-static');
-        updateFarmSceneProgress();
-      })
-      .catch(() => {
-        if (farmExperience) farmExperience.classList.add('is-static');
-        if (farmCanvas) farmCanvas.closest('.experience-scene')?.classList.add('is-fallback');
-      });
+  const startFieldVideo = () => {
+    if (farmVideoRequested || !farmVideo || farmStaticMode) return;
+    const streamUrl = farmVideo.dataset.streamSrc;
+    if (!streamUrl) {
+      farmExperience?.classList.add('video-error');
+      return;
+    }
+    farmVideoRequested = true;
+    farmVideo.preload = 'auto';
+    farmVideo.addEventListener('loadedmetadata', () => syncFieldVideo(farmVideoProgress), { once: true });
+    farmVideo.addEventListener('loadeddata', () => {
+      farmExperience?.classList.add('has-video');
+      syncFieldVideo(farmVideoProgress);
+      farmVideo.pause();
+    }, { once: true });
+    farmVideo.addEventListener('seeked', () => {
+      if (Math.abs((farmVideoProgress * farmVideo.duration) - farmVideo.currentTime) > 0.16) syncFieldVideo(farmVideoProgress);
+    });
+    farmVideo.addEventListener('error', () => {
+      farmExperience?.classList.add('video-error');
+      farmExperience?.classList.remove('has-video');
+    }, { once: true });
+    farmVideo.src = streamUrl;
+    farmVideo.load();
   };
 
-  if (farmExperience && farmCanvas) {
+  if (farmExperience && farmStage) {
     if (farmStaticMode) {
       farmExperience.classList.add('is-static');
     } else if ('IntersectionObserver' in window) {
       const farmLoader = new IntersectionObserver(entries => {
         if (!entries.some(entry => entry.isIntersecting)) return;
-        startFarmScene();
+        startFieldVideo();
         farmLoader.disconnect();
-      }, { rootMargin: '320px 0px' });
+      }, { rootMargin: '900px 0px' });
       farmLoader.observe(farmExperience);
     } else {
-      startFarmScene();
+      startFieldVideo();
     }
     updateFarmSceneProgress();
   }
-
-
 
   // Scroll-led source explorer: the pinned panel follows the source chapter in view.
   const intelScrollQuery = window.matchMedia('(min-width: 761px)');
