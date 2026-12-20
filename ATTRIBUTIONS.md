@@ -18,3 +18,5 @@ Photographs are representative editorial imagery. They are not BHOOMIPLUSE custo
 ## 3D scene and product concept
 
 The farm cutaway, crop plants, root networks, satellite and soil sensor housing are procedural Three.js models authored for this website. The sensor housing is conceptual and is not represented as the final production device or its measured dimensions.
+
+- EqualStock, "A group of people standing in a field of tall grass" — Unsplash License. Source: https://unsplash.com/photos/a-group-of-people-standing-in-a-field-of-tall-grass-jpw86y1hlo0
