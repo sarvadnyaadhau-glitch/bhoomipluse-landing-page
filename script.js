@@ -145,12 +145,15 @@
     { selector: '.intel-detail', from: 'right' },
     { selector: '.accuracy-note' },
     { selector: '.field-copy', from: 'left' },
+    { selector: '.field-context-card', stagger: true },
     { selector: '.field-note-card', from: 'right' },
     { selector: '.gallery-heading > *', stagger: true },
     { selector: '.gallery-card', stagger: true },
     { selector: '.india-grid > *', stagger: true },
     { selector: '.india-points > div', stagger: true },
     { selector: '.founder-grid > *', stagger: true },
+    { selector: '.founder-approach-intro', from: 'left' },
+    { selector: '.founder-timeline li', stagger: true }
     { selector: '.faq-grid > *', stagger: true },
     { selector: '.faq-list details', stagger: true },
     { selector: '.closing-content > *', stagger: true },
@@ -250,6 +253,65 @@
   }
 
 
+
+  // Scroll-led source explorer: the pinned panel follows the source chapter in view.
+  const intelScrollQuery = window.matchMedia('(min-width: 761px)');
+  if (intelScrollQuery.matches && 'IntersectionObserver' in window) {
+    const intelStoryObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && entry.target.classList.contains('intel-tab')) activateTab(entry.target);
+      });
+    }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
+    document.querySelectorAll('[data-intel-scroll-step]').forEach(tab => intelStoryObserver.observe(tab));
+  }
+
+  // Activate field, India-principle, founder and closing chapters at the reading line.
+  const editorialSelectors = [
+    ['.field-context-card', 'is-current'],
+    ['.india-point', 'is-current'],
+    ['.founder-timeline li', 'is-current'],
+    ['.closing', 'is-current']
+  ];
+  if ('IntersectionObserver' in window && !reduceMotionQuery.matches) {
+    editorialSelectors.forEach(([selector, className]) => {
+      const nodes = [...document.querySelectorAll(selector)];
+      if (!nodes.length) return;
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add(className); });
+      }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
+      nodes.forEach(node => observer.observe(node));
+    });
+  } else {
+    editorialSelectors.forEach(([selector, className]) => document.querySelectorAll(selector).forEach(node => node.classList.add(className)));
+  }
+
+  // Desktop gallery: vertical scroll advances a pinned horizontal image story.
+  const galleryStory = document.querySelector('.gallery-story');
+  const galleryPin = galleryStory?.querySelector('.gallery-pin');
+  const galleryTrack = galleryStory?.querySelector('.gallery-grid');
+  const galleryCounter = galleryStory?.querySelector('.gallery-counter');
+  const galleryRailFill = galleryStory?.querySelector('.gallery-rail-track i');
+  const setGalleryMode = () => {
+    if (!galleryStory) return;
+    const enabled = window.innerWidth > 760 && !reduceMotionQuery.matches;
+    galleryStory.classList.toggle('is-horizontal', enabled);
+    if (!enabled && galleryTrack) galleryTrack.style.removeProperty('transform');
+  };
+  const updateGalleryScroll = () => {
+    if (!galleryStory || !galleryPin || !galleryTrack || !galleryStory.classList.contains('is-horizontal')) return;
+    const rect = galleryStory.getBoundingClientRect();
+    const travel = Math.max(1, galleryStory.offsetHeight - window.innerHeight);
+    const progress = Math.max(0, Math.min(1, -rect.top / travel));
+    const maxShift = Math.max(0, galleryTrack.scrollWidth - galleryPin.clientWidth);
+    galleryTrack.style.transform = 'translate3d(' + (-maxShift * progress) + 'px,0,0)';
+    const count = Math.max(1, galleryTrack.querySelectorAll('.gallery-card').length);
+    const active = Math.min(count, Math.floor(progress * count) + 1);
+    if (galleryCounter) galleryCounter.textContent = String(active).padStart(2,'0') + ' / ' + String(count).padStart(2,'0');
+    if (galleryRailFill) galleryRailFill.style.transform = 'scaleX(' + Math.max(.02,progress) + ')';
+  };
+  setGalleryMode();
+
+
   const progressFill = document.querySelector('.scroll-progress__fill');
   const parallaxNodes = reduceMotionQuery.matches ? [] : [
     ...document.querySelectorAll('.showcase-image > img, .india-image > img, .gallery-card > img, .field-section-photo')
@@ -264,6 +326,7 @@
     const pageProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
     if (progressFill) progressFill.style.transform = `scaleX(${pageProgress.toFixed(4)})`;
     updateFarmSceneProgress();
+    updateGalleryScroll();
 
     if (reduceMotionQuery.matches) return;
     const viewportHeight = Math.max(window.innerHeight, 1);
@@ -282,9 +345,11 @@
   updatePageScroll();
   window.addEventListener('scroll', schedulePageScroll, { passive: true });
   window.addEventListener('resize', schedulePageScroll, { passive: true });
+  window.addEventListener('resize', () => { setGalleryMode(); schedulePageScroll(); }, { passive: true });
 
   const handleMotionPreference = event => {
     if (!event.matches) return;
+    setGalleryMode();
     revealElements.forEach(element => element.classList.add('is-visible'));
     parallaxNodes.forEach(node => node.style.removeProperty('--scroll-shift'));
     if (progressFill) progressFill.style.transition = 'none';
