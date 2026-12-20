@@ -5,7 +5,7 @@ Premium, responsive website for BHOOMIPLUSE, an Indian agricultural technology i
 ## Experience direction
 
 The current design is a product-led AgTech brand experience:
-- A five-part, scroll-led visual story covering satellite observation, ground sensing, farmer crop photography, mobile field context and the SENSOTECH platform.
+- A five-part, full-screen scroll-led image banner sequence. The primary navigation overlays the banner imagery; scrolling reveals satellite observation, ground sensing, farmer crop photography, mobile field context and the SENSOTECH platform.
 - A SENSOTECH platform story that explains the relationship between ground measurements, remote observations, weather context and AI-assisted interpretation.
 - An accessible interactive data-layer explainer.
 - India-first brand positioning, founder story, FAQ, SEO and structured metadata.
