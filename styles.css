@@ -780,7 +780,7 @@ html.js .reveal-item[data-reveal-from="left"].is-visible,html.js .reveal-item[da
 .scene-footnote{bottom:20px;justify-content:flex-start;font-size:8px;letter-spacing:.12em;color:rgba(240,244,230,.62)}
 .scene-pulse{width:7px;height:7px;border-radius:50%;background:#c6df70;box-shadow:0 0 0 5px rgba(198,223,112,.13)}
 .experience-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.experience-step{min-height:61vh;display:flex;flex-direction:column;justify-content:center;padding:55px 0;border-top:1px solid rgba(230,239,220,.16);opacity:.42;transform:translate3d(0,14px,0);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.experience-step{min-height:61vh;display:flex;flex-direction:column;justify-content:center;padding:55px 0;border-top:1px solid rgba(230,239,220,.16);opacity:.78;transform:translate3d(0,14px,0);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
 .experience-step:last-child{border-bottom:1px solid rgba(230,239,220,.16)}
 .experience-step.is-active{opacity:1;transform:translate3d(0,0,0)}
 .experience-step-index{display:flex;align-items:center;gap:11px;font:700 9px/1.4 var(--sans);letter-spacing:.14em;color:#c6df70}
@@ -866,3 +866,7 @@ html.js .reveal-item[data-reveal-from="left"].is-visible,html.js .reveal-item[da
  .experience-fallback,.experience-step,.button,.button:before,.nav-cta,.nav-cta:before,.gallery-card img,.founder-monogram{transition:none!important}
  .experience-step{opacity:1;transform:none}.button:hover,.nav-cta:hover,.founder-monogram:hover{transform:none}
 }
+
+/* Keep all steps legible in static mode and restore the illustration on WebGL loss. */
+.experience-section.is-static .experience-step{opacity:1;transform:none}
+.experience-section.has-3d .experience-scene.is-fallback .experience-fallback{opacity:.92}
