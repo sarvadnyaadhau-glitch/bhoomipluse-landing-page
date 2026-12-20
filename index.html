@@ -232,33 +232,33 @@
         <div class="intelligence-heading"><h2>Four sources of<br><em>field information.</em></h2><p>Each source has a different role. SENSOTECH is being developed to keep ground measurements, satellite observations and weather context distinct, then use available evidence to support interpretation.</p></div>
         <div class="intelligence-layout">
           <div class="intelligence-tabs" role="tablist" aria-label="SENSOTECH data layers">
-            <button class="intel-tab active" data-intel-scroll-step="0" type="button" role="tab" id="tab-soil" aria-selected="true" aria-controls="panel-soil" data-panel="soil"><span>01</span><span><b>Ground sensor</b><small>What is measured below?</small></span><i>↗</i></button>
-            <button class="intel-tab" data-intel-scroll-step="1" type="button" role="tab" id="tab-satellite" aria-selected="false" aria-controls="panel-satellite" data-panel="satellite" tabindex="-1"><span>02</span><span><b>Satellite</b><small>What is changing above?</small></span><i>↗</i></button>
-            <button class="intel-tab" data-intel-scroll-step="2" type="button" role="tab" id="tab-weather" aria-selected="false" aria-controls="panel-weather" data-panel="weather" tabindex="-1"><span>03</span><span><b>Weather</b><small>What are the conditions?</small></span><i>↗</i></button>
-            <button class="intel-tab" data-intel-scroll-step="3" type="button" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" data-panel="ai" tabindex="-1"><span>04</span><span><b>AI-assisted analysis</b><small>What might the evidence mean?</small></span><i>↗</i></button>
+            <button class="intel-tab active" data-intel-scroll-step="0" type="button" role="tab" id="tab-soil" aria-selected="true" aria-controls="panel-soil" data-panel="soil" class="intel-tab-image-soil"><span>01</span><span><b>Ground sensor</b><small>What is measured below?</small></span><i>↗</i></button>
+            <button class="intel-tab" data-intel-scroll-step="1" type="button" role="tab" id="tab-satellite" aria-selected="false" aria-controls="panel-satellite" data-panel="satellite" class="intel-tab-image-satellite" tabindex="-1"><span>02</span><span><b>Satellite</b><small>What is changing above?</small></span><i>↗</i></button>
+            <button class="intel-tab" data-intel-scroll-step="2" type="button" role="tab" id="tab-weather" aria-selected="false" aria-controls="panel-weather" data-panel="weather" class="intel-tab-image-weather" tabindex="-1"><span>03</span><span><b>Weather</b><small>What are the conditions?</small></span><i>↗</i></button>
+            <button class="intel-tab" data-intel-scroll-step="3" type="button" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" data-panel="ai" class="intel-tab-image-ai" tabindex="-1"><span>04</span><span><b>AI-assisted analysis</b><small>What might the evidence mean?</small></span><i>↗</i></button>
           </div>
           <div class="intel-detail">
             <div class="intel-detail-top"><span>DATA LAYER / <b id="layer-number">01</b></span><span class="concept-pill">CONCEPT EXPLORER</span></div>
             <div class="intel-panels">
-              <article class="intel-panel active" role="tabpanel" id="panel-soil" aria-labelledby="tab-soil">
+              <article class="intel-panel intel-panel--layer intel-panel--soil active" role="tabpanel" id="panel-soil" aria-labelledby="tab-soil">
                 <div class="detail-icon icon-soil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h18M5 8v4m14-4v4M7 12l-2 5m12-5 2 5M8 17h8"/></svg></div>
                 <p class="kicker">Ground measurement</p><h3>Measure selected<br>soil parameters.</h3><p>Suitable soil sensors can provide readings for supported parameters such as moisture, temperature, pH, EC and nutrients. The quality of an insight depends on sensor suitability, calibration and field conditions.</p>
-                <span class="detail-foot">SOURCE: CONNECTED SOIL SENSOR · WHEN AVAILABLE</span>
+                <span class="detail-foot">SOURCE: CONNECTED SOIL SENSOR · WHEN AVAILABLE</span><span class="intel-visual-note">REFERENCE PHOTO · NOT THE SENSOTECH SENSOR DESIGN</span><a class="intel-photo-credit" href="https://commons.wikimedia.org/wiki/File:Byers,_Texas_farmer_Tommy_Henderson_inserts_a_soil_pressure_probe_in_his_no-till_dryland_wheat_field_to_test_how_loose_his_soils_are_and_for_soil_moisture._The_full_length_of_this_two_foot_probe_easily_goes_into_the_soil._(25091239596).jpg" target="_blank" rel="noopener noreferrer">USDA NRCS TEXAS · CC BY 2.0 ↗</a>
               </article>
-              <article class="intel-panel" role="tabpanel" id="panel-satellite" aria-labelledby="tab-satellite" hidden>
+              <article class="intel-panel intel-panel--layer intel-panel--satellite" role="tabpanel" id="panel-satellite" aria-labelledby="tab-satellite" hidden>
                 <div class="detail-icon icon-satellite" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 9 5-5 5 5-5 5-5-5Zm11 6 4-4m-4 4 4 4M9 14l-3 3"/></svg></div>
                 <p class="kicker">Satellite observation</p><h3>Observe crop and<br>field changes.</h3><p>Satellite observations can help monitor vegetation, compare field zones and spot changes that may need closer scouting. They do not directly measure soil NPK, pH or EC.</p>
-                <span class="detail-foot">SOURCE: SATELLITE IMAGERY · DATE AND RESOLUTION MATTER</span>
+                <span class="detail-foot">SOURCE: SATELLITE IMAGERY · DATE AND RESOLUTION MATTER</span><span class="intel-visual-note">REPRESENTATIVE AERIAL PHOTO · NOT SATELLITE DATA</span><a class="intel-photo-credit" href="https://unsplash.com/photos/aerial-view-of-agricultural-fields-with-diverse-crops-l1ZU0DZ7SHw" target="_blank" rel="noopener noreferrer">GORAN JAKSIC / UNSPLASH ↗</a>
               </article>
-              <article class="intel-panel" role="tabpanel" id="panel-weather" aria-labelledby="tab-weather" hidden>
+              <article class="intel-panel intel-panel--layer intel-panel--weather" role="tabpanel" id="panel-weather" aria-labelledby="tab-weather" hidden>
                 <div class="detail-icon icon-weather" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg></div>
                 <p class="kicker">Weather context</p><h3>Add local<br>weather context.</h3><p>Weather information helps interpret changing field conditions. Forecasts and observations should be tied to the right location and time, with uncertainty made clear.</p>
-                <span class="detail-foot">SOURCE: LOCATION-BASED WEATHER DATA · WHEN AVAILABLE</span>
+                <span class="detail-foot">SOURCE: LOCATION-BASED WEATHER DATA · WHEN AVAILABLE</span><span class="intel-visual-note">REPRESENTATIVE LANDSCAPE PHOTO · NOT A FORECAST</span><a class="intel-photo-credit" href="https://unsplash.com/photos/rain-cloud-over-daulatabad-farmlands-YGvscNn3Vb8" target="_blank" rel="noopener noreferrer">ZOSHUA COLAH / UNSPLASH ↗</a>
               </article>
-              <article class="intel-panel intel-panel--ai" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" hidden>
+              <article class="intel-panel intel-panel--layer intel-panel--ai" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" hidden>
                 <div class="detail-icon icon-ai" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg></div>
                 <p class="kicker">AI-assisted interpretation</p><h3>Interpret the<br>available evidence.</h3><p>AI-assisted analysis can connect available field information and explain possible next steps. Recommendations should show their basis, limitations and confidence — not invent missing measurements.</p>
-                <span class="detail-foot">SOURCE: CONNECTED DATA + AGRONOMIC CONTEXT</span><a class="intel-photo-credit" href="https://unsplash.com/photos/an-aerial-view-of-a-river-running-through-a-lush-green-field-U-5qN1L0qHk" target="_blank" rel="noopener noreferrer">FIELD IMAGE / CYMATICS .IN · UNSPLASH ↗</a>
+                <span class="detail-foot">SOURCE: CONNECTED DATA + AGRONOMIC CONTEXT</span><span class="intel-visual-note">ILLUSTRATIVE FARM-DATA PHOTO · NOT A LIVE SENSOTECH SCREEN</span><a class="intel-photo-credit" href="https://unsplash.com/photos/reviewing-farm-data-on-a-laptop-TNgegEnZaJA" target="_blank" rel="noopener noreferrer">PORTRAITS OF MODERN DAIRY / UNSPLASH ↗</a>
               </article>
             </div>
             <div class="intel-detail-bottom"><span>Measurements, observations and estimates stay distinct</span></div>
