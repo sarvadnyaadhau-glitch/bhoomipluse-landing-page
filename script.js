@@ -185,6 +185,71 @@
   }
 
   // One lightweight scroll loop drives page progress and image depth effects.
+
+  // Progressive enhancement: load the 3D field scene only near its section.
+  // A static SVG fallback remains for Save-Data, reduced-motion and WebGL failures.
+  const farmExperience = document.getElementById('experience');
+  const farmStage = document.getElementById('experience-stage');
+  const farmCanvas = document.getElementById('farm-canvas');
+  const farmSteps = [...document.querySelectorAll('.experience-step')];
+  const farmLabels = [...document.querySelectorAll('[data-scene-label]')];
+  let farmSceneApi = null;
+  let farmSceneRequested = false;
+  let farmLastProgress = -1;
+  const farmSaveData = Boolean(navigator.connection && navigator.connection.saveData);
+  const farmStaticMode = reduceMotionQuery.matches || farmSaveData;
+
+  const updateFarmSceneProgress = () => {
+    if (!farmStage || !farmSteps.length) return;
+    const rect = farmStage.getBoundingClientRect();
+    const range = Math.max(1, rect.height - window.innerHeight * 0.48);
+    const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.55 - rect.top) / range));
+    if (Math.abs(progress - farmLastProgress) < 0.002) return;
+    farmLastProgress = progress;
+    const activeIndex = Math.min(farmSteps.length - 1, Math.floor(Math.min(progress, 0.9999) * farmSteps.length));
+    farmSteps.forEach((step, index) => {
+      const active = index === activeIndex;
+      step.classList.toggle('is-active', active);
+      if (active) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    });
+    farmLabels.forEach((label, index) => label.classList.toggle('is-active', index === activeIndex));
+    if (farmSceneApi) farmSceneApi.setProgress(progress);
+  };
+
+  const startFarmScene = () => {
+    if (farmSceneRequested || !farmCanvas || farmStaticMode) return;
+    farmSceneRequested = true;
+    import('./farm-scene.js')
+      .then(module => {
+        farmSceneApi = module.createFarmScene(farmCanvas);
+        if (farmSceneApi && farmExperience) farmExperience.classList.add('has-3d');
+        else if (farmExperience) farmExperience.classList.add('is-static');
+        updateFarmSceneProgress();
+      })
+      .catch(() => {
+        if (farmExperience) farmExperience.classList.add('is-static');
+        if (farmCanvas) farmCanvas.closest('.experience-scene')?.classList.add('is-fallback');
+      });
+  };
+
+  if (farmExperience && farmCanvas) {
+    if (farmStaticMode) {
+      farmExperience.classList.add('is-static');
+    } else if ('IntersectionObserver' in window) {
+      const farmLoader = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        startFarmScene();
+        farmLoader.disconnect();
+      }, { rootMargin: '320px 0px' });
+      farmLoader.observe(farmExperience);
+    } else {
+      startFarmScene();
+    }
+    updateFarmSceneProgress();
+  }
+
+
   const progressFill = document.querySelector('.scroll-progress__fill');
   const parallaxNodes = reduceMotionQuery.matches ? [] : [
     ...document.querySelectorAll('.showcase-image > img, .india-image > img, .gallery-card > img, .field-section-photo')
@@ -198,6 +263,7 @@
     const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
     const pageProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
     if (progressFill) progressFill.style.transform = `scaleX(${pageProgress.toFixed(4)})`;
+    updateFarmSceneProgress();
 
     if (reduceMotionQuery.matches) return;
     const viewportHeight = Math.max(window.innerHeight, 1);
