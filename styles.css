@@ -1495,3 +1495,136 @@ html.js .founder-timeline li.reveal-item.is-visible:not(.is-current){opacity:.58
   .footer-contact{order:4;width:100%;margin:3px 0 0;padding-top:15px;border-top:1px solid rgba(255,255,255,.13)}
   .footer-contact a{font-size:11px}
 }
+
+
+/* Founder contrast pass — explicit foreground colours override legacy light-theme rules. */
+.founder-section{
+  color:#f3f6ed;
+  background:
+    radial-gradient(ellipse at 82% 10%,rgba(134,163,91,.19),transparent 34%),
+    radial-gradient(ellipse at 7% 80%,rgba(83,126,83,.15),transparent 36%),
+    linear-gradient(138deg,#13271c 0%,#193727 54%,#102319 100%);
+}
+.founder-section .section-label{
+  color:#e4ecdf;
+  border-bottom-color:rgba(230,239,220,.24);
+}
+.founder-section .section-label span:first-child{color:#edf3e8}
+.founder-section .section-label span:last-child{color:#c9d8c8}
+.founder-section .founder-content .kicker,
+.founder-section .founder-approach .kicker{
+  color:#d8ed91;
+}
+.founder-section .founder-content h2{
+  color:#fbfcf7;
+  text-shadow:0 2px 24px rgba(0,0,0,.16);
+}
+.founder-section .founder-content h2 em{
+  color:#d8ed91;
+}
+.founder-section .founder-position{
+  color:#d7e4d4;
+  font-size:11px;
+  letter-spacing:.13em;
+}
+.founder-section .founder-student-meta{
+  color:#f1f5eb;
+  border-color:rgba(224,239,207,.29);
+  background:rgba(237,246,226,.09);
+}
+.founder-section .founder-student-meta i{
+  background:#d8ed91;
+  box-shadow:0 0 0 3px rgba(216,237,145,.16);
+}
+.founder-section .founder-content .founder-lede{
+  color:#f3f6ed;
+}
+.founder-section .founder-content>p:not(.kicker):not(.founder-position):not(.founder-student-meta):not(.founder-lede){
+  color:#d7e3d6;
+}
+.founder-section .founder-principle{
+  border-color:rgba(216,237,145,.25);
+  border-left-color:#d8ed91;
+  background:linear-gradient(110deg,rgba(8,22,14,.42),rgba(245,250,235,.055));
+}
+.founder-section .founder-principle span{
+  color:#d8ed91;
+}
+.founder-section .founder-principle b{
+  color:#f4f7ee;
+}
+.founder-section .founder-content .inline-link{
+  color:#d8ed91;
+  text-decoration-color:rgba(216,237,145,.62);
+}
+.founder-section .founder-content .inline-link:hover{
+  color:#ffffff;
+  text-decoration-color:#ffffff;
+}
+.founder-section .founder-approach{
+  border-top-color:rgba(230,239,220,.24);
+}
+.founder-section .founder-approach-intro h3{
+  color:#f8faf3;
+}
+.founder-section .founder-approach-intro h3 em{
+  color:#d8ed91;
+}
+.founder-section .founder-approach-intro>p:last-child{
+  color:#cfddce;
+  font-size:13px;
+}
+.founder-section .founder-timeline li{
+  border-color:rgba(230,239,220,.23);
+  background:linear-gradient(155deg,rgba(242,248,232,.085),rgba(242,248,232,.035));
+}
+.founder-section .founder-timeline li>span{
+  color:#d8ed91;
+  border-color:rgba(216,237,145,.48);
+  background:rgba(216,237,145,.11);
+}
+.founder-section .founder-timeline b{
+  color:#f8faf3;
+  font-size:13px;
+}
+.founder-section .founder-timeline p{
+  color:#d0dfd0;
+  font-size:12px;
+  line-height:1.8;
+}
+.founder-section .founder-timeline li.is-current{
+  border-color:rgba(216,237,145,.68);
+  background:linear-gradient(155deg,rgba(216,237,145,.13),rgba(242,248,232,.045));
+  box-shadow:inset 0 0 0 1px rgba(216,237,145,.11),0 14px 34px rgba(0,0,0,.12);
+}
+@media(hover:hover){
+  .founder-section .founder-timeline li:hover{
+    border-color:rgba(216,237,145,.68);
+    background:linear-gradient(155deg,rgba(216,237,145,.14),rgba(242,248,232,.06));
+  }
+}
+@media(max-width:760px){
+  .founder-section .section-label span:last-child{
+    font-size:8px;
+    line-height:1.6;
+  }
+  .founder-section .founder-content h2{
+    color:#fbfcf7;
+    letter-spacing:-.055em;
+  }
+  .founder-section .founder-content .founder-lede{
+    color:#f3f6ed;
+    font-size:23px;
+  }
+  .founder-section .founder-content>p:not(.kicker):not(.founder-position):not(.founder-student-meta):not(.founder-lede){
+    color:#d7e3d6;
+    font-size:13px;
+  }
+  .founder-section .founder-student-meta{
+    line-height:1.6;
+  }
+  .founder-section .founder-timeline p{
+    color:#d0dfd0;
+    font-size:12px;
+  }
+}
