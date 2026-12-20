@@ -307,3 +307,35 @@ img{max-width:100%}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
   .signal-track{animation:none}
 }
+
+/* Premium interaction polish */
+html.js .reveal-item{
+  opacity:0;
+  transform:translate3d(0,22px,0);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--reveal-delay,0ms);
+}
+html.js .reveal-item.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.primary-nav a[aria-current="location"]:not(.nav-cta){color:var(--forest);position:relative}
+.primary-nav a[aria-current="location"]:not(.nav-cta):after{
+  content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--rust)
+}
+.hero-bg{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.hero:hover .hero-bg{transform:scale(1.025)}
+.approach-art img,.india-photo img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.approach-card:hover .approach-art img,.india-photo:hover img{transform:scale(1.045)}
+.product-preview{box-shadow:0 18px 45px rgba(13,35,22,.08);transition:box-shadow .35s,transform .35s}
+.product-preview:hover{box-shadow:0 25px 60px rgba(13,35,22,.16);transform:translateY(-3px)}
+.faq-list summary{transition:color .2s}
+.faq-list summary:hover{color:var(--forest)}
+.button:focus-visible,.text-link:focus-visible,.primary-nav a:focus-visible,.faq-list summary:focus-visible,.menu-toggle:focus-visible{
+  outline:2px solid var(--rust);outline-offset:4px
+}
+@media(max-width:760px){
+  .primary-nav a[aria-current="location"]:not(.nav-cta):after{display:none}
+  html.js .reveal-item{transform:translate3d(0,14px,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  html.js .reveal-item{opacity:1;transform:none;transition:none}
+  .hero-bg,.approach-art img,.india-photo img,.product-preview{transition:none}
+}
