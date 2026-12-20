@@ -37,6 +37,18 @@ function createRoundedBoxGeometry(width, height, depth, radius) {
   return geometry;
 }
 
+function createRoundedBoxGeometry(width,height,depth,radius){
+ const r=Math.min(radius,width*.24,height*.24);
+ const shape=new THREE.Shape();
+ shape.moveTo(-width/2+r,-height/2);shape.lineTo(width/2-r,-height/2);
+ shape.quadraticCurveTo(width/2,-height/2,width/2,-height/2+r);
+ shape.lineTo(width/2,height/2-r);shape.quadraticCurveTo(width/2,height/2,width/2-r,height/2);
+ shape.lineTo(-width/2+r,height/2);shape.quadraticCurveTo(-width/2,height/2,-width/2,height/2-r);
+ shape.lineTo(-width/2,-height/2+r);shape.quadraticCurveTo(-width/2,-height/2,-width/2+r,-height/2);
+ const geometry=new THREE.ExtrudeGeometry(shape,{depth:Math.max(.02,depth-r*.5),bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:r*.18,bevelThickness:r*.18,curveSegments:8});
+ geometry.translate(0,0,-depth/2);geometry.computeVertexNormals();return geometry;
+}
+
 function makeMaterial(color, roughness = 0.82, extra = {}) {
   return new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.03, ...extra });
 }
@@ -201,7 +213,7 @@ function addSoilSlab(parent, width = 6.5, depth = 4.45, topY = 0.82, soilMateria
   }
 }
 
-function addSoilTextures(materials, root) {
+function addSoilTextures(materials, root, onUpdate = () => {}) {
   const diffuse = textureLoader.load(SOIL_TEXTURES.color, texture => {
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
@@ -210,6 +222,7 @@ function addSoilTextures(materials, root) {
       material.map = texture;
       material.needsUpdate = true;
     });
+    onUpdate();
   }, undefined, () => root.classList.add("texture-fallback"));
 
   const normal = textureLoader.load(SOIL_TEXTURES.normal, texture => {
@@ -220,6 +233,7 @@ function addSoilTextures(materials, root) {
       material.normalScale = new THREE.Vector2(0.46, 0.46);
       material.needsUpdate = true;
     });
+    onUpdate();
   }, undefined, () => root.classList.add("texture-fallback"));
 
   const roughness = textureLoader.load(SOIL_TEXTURES.roughness, texture => {
@@ -229,6 +243,7 @@ function addSoilTextures(materials, root) {
       material.roughnessMap = texture;
       material.needsUpdate = true;
     });
+    onUpdate();
   }, undefined, () => root.classList.add("texture-fallback"));
 
   return [diffuse, normal, roughness];
@@ -380,14 +395,7 @@ function addSatellite(parent) {
   satellite.rotation.set(0.52, 0.45, -0.42);
   parent.add(satellite);
 
-  const orbit = new THREE.Mesh(
-    new THREE.TorusGeometry(1.76, 0.012, 7, 120),
-    new THREE.MeshBasicMaterial({ color: "#d8e99c", transparent: true, opacity: 0.54 })
-  );
-  orbit.position.copy(satellite.position);
-  orbit.rotation.set(1.08, 0.2, -0.38);
-  parent.add(orbit);
-  return { satellite, orbit };
+  return satellite;
 }
 
 function addTrees(parent) {
@@ -423,19 +431,6 @@ function addAtmosphere(scene) {
   scene.add(fill);
 }
 
-function addDust(parent) {
-  const group = new THREE.Group();
-  const material = new THREE.MeshBasicMaterial({color:"#edf3ce",transparent:true,opacity:0.62});
-  for(let i=0;i<28;i++){
-    const size=0.012+Math.random()*0.02;
-    const dust=new THREE.Mesh(new THREE.SphereGeometry(size,6,5),material);
-    dust.position.set((Math.random()-0.5)*7.8,1.05+Math.random()*2.5,(Math.random()-0.5)*5.8);
-    group.add(dust);
-  }
-  parent.add(group);
-  return group;
-}
-
 function buildScene(root, mode) {
   const canvas = root.querySelector("canvas");
   if (!canvas || !window.WebGLRenderingContext) throw new Error("WebGL is unavailable");
@@ -458,11 +453,12 @@ function buildScene(root, mode) {
   addAtmosphere(scene);
 
   const soilMaterials = [];
+  let renderScene=()=>{};
   const width = mode === "cutaway" ? 6.25 : 6.7;
   const depth = mode === "cutaway" ? 4.1 : 4.7;
   const topY = 0.82;
   addSoilSlab(group,width,depth,topY,soilMaterials);
-  addSoilTextures(soilMaterials,root);
+  // PBR maps load after the first render; geometry still has a procedural colour fallback.
 
   const rootMaterial = makeMaterial("#e1c69c",0.92,{transparent:true,opacity:0.9});
   const rows = mode === "cutaway" ? [-0.9,0.35,depth/2-0.16] : [-1.55,-0.55,0.45,depth/2-0.18];
@@ -489,29 +485,34 @@ function buildScene(root, mode) {
   pedestal.position.set(0,topY-1.84,0);
   group.add(pedestal);
 
-  const satellite=addSatellite(group);
-  if(mode==="cutaway"){
-    satellite.satellite.scale.setScalar(0.86);
-    satellite.orbit.scale.setScalar(0.92);
+  if(mode==="farm"){
+    const satellite=addSatellite(group);
+    satellite.scale.setScalar(0.78);
   }
-  const dust=addDust(group);
 
   const small=root.clientWidth<600;
   camera.position.set(small?8.8:7.35,small?6.9:5.65,small?10.1:8.55);
   camera.lookAt(0,0.2,0);
   group.rotation.y=-0.13;
 
-  let pointerX=0,pointerY=0;
+  // Rotate only on deliberate drag; no autoplay or ambient particle loop.
+  let dragging=false,downX=0,downY=0;
+  let baseX=group.rotation.x,baseY=group.rotation.y;
+  const stopDrag=()=>{dragging=false;baseX=group.rotation.x;baseY=group.rotation.y;};
+  root.addEventListener("pointerdown",event=>{
+    if(event.pointerType==="mouse"&&event.button!==0)return;
+    dragging=true;downX=event.clientX;downY=event.clientY;
+    baseX=group.rotation.x;baseY=group.rotation.y;
+    if(root.setPointerCapture)root.setPointerCapture(event.pointerId);
+  });
   root.addEventListener("pointermove",event=>{
-    const rect=root.getBoundingClientRect();
-    pointerX=clamp(((event.clientX-rect.left)/rect.width-0.5)*0.5,-0.25,0.25);
-    pointerY=clamp(((event.clientY-rect.top)/rect.height-0.5)*0.24,-0.12,0.12);
+    if(!dragging)return;
+    group.rotation.y=clamp(baseY+(event.clientX-downX)*.006,-.48,.48);
+    group.rotation.x=clamp(baseX+(event.clientY-downY)*.0025,-.15,.15);
+    renderScene();
   },{passive:true});
-  root.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0;},{passive:true});
-
-  let visible=true;
-  const io=new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);},{threshold:0.02});
-  io.observe(root);
+  root.addEventListener("pointerup",stopDrag);
+  root.addEventListener("pointercancel",stopDrag);
 
   const resize=()=>{
     const w=root.clientWidth,h=root.clientHeight;
@@ -521,37 +522,30 @@ function buildScene(root, mode) {
     camera.updateProjectionMatrix();
     camera.position.x=w<600?8.8:7.35;
     camera.position.y=w<600?6.9:5.65;
+    renderScene();
   };
+  renderScene=()=>renderer.render(scene,camera);
   const ro=new ResizeObserver(resize);
   ro.observe(root);
-
-  const clock=new THREE.Clock();
-  let frame=0;
-  const render=()=>{
-    frame=requestAnimationFrame(render);
-    if(!visible)return;
-    const time=clock.getElapsedTime();
-    if(!reducedMotion){
-      group.rotation.y+=(pointerX*0.17-group.rotation.y+Math.sin(time*0.17)*0.032+0.13)*0.012;
-      group.rotation.x+=(pointerY*0.045-group.rotation.x)*0.012;
-      satellite.satellite.position.y=2.32+Math.sin(time*0.68)*0.085;
-      satellite.satellite.rotation.y+=0.0013;
-      dust.position.y=Math.sin(time*0.34)*0.05;
-    }
-    renderer.render(scene,camera);
-  };
-  render();
+  renderScene();
+  addSoilTextures(soilMaterials,root,renderScene);
 
   return ()=>{
-    cancelAnimationFrame(frame);
     io.disconnect();
     ro.disconnect();
     renderer.dispose();
+    const disposedTextures=new Set();
     scene.traverse(object=>{
       if(object.geometry)object.geometry.dispose();
       if(object.material){
-        if(Array.isArray(object.material))object.material.forEach(m=>m.dispose());
-        else object.material.dispose();
+        const materials=Array.isArray(object.material)?object.material:[object.material];
+        materials.forEach(material=>{
+          ["map","normalMap","roughnessMap","metalnessMap","aoMap"].forEach(key=>{
+            const texture=material[key];
+            if(texture&&!disposedTextures.has(texture)){disposedTextures.add(texture);texture.dispose();}
+          });
+          material.dispose();
+        });
       }
     });
   };
