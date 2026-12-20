@@ -150,10 +150,10 @@
     { selector: '.gallery-heading > *', stagger: true },
     { selector: '.gallery-card', stagger: true },
     { selector: '.india-grid > *', stagger: true },
-    { selector: '.india-points > div', stagger: true },
+    { selector: '.india-point', stagger: true },
     { selector: '.founder-grid > *', stagger: true },
     { selector: '.founder-approach-intro', from: 'left' },
-    { selector: '.founder-timeline li', stagger: true }
+    { selector: '.founder-timeline li', stagger: true },
     { selector: '.faq-grid > *', stagger: true },
     { selector: '.faq-list details', stagger: true },
     { selector: '.closing-content > *', stagger: true },
