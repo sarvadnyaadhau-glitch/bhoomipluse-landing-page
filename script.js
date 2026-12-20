@@ -98,6 +98,7 @@
           : Math.max(0, Math.min(1, (viewportHeight - rect.top) / viewportHeight));
 
         banner.style.setProperty('--story-progress', progress.toFixed(3));
+        banner.style.setProperty('--story-reveal-bottom', ((1 - progress) * 100).toFixed(2) + '%');
         banner.style.setProperty('--story-image-scale', (1.08 - progress * 0.08).toFixed(3));
 
         const copy = banner.querySelector('.story-copy');
