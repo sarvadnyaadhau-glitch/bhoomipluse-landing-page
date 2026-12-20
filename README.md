@@ -13,7 +13,7 @@ A lightweight, responsive static landing page for BHOOMIPLUSE. The primary produ
 1. Create a Pages project and connect this repository.
 2. Framework preset: **None**.
 3. Build command: leave blank.
-4. Build output directory: `/` (repository root).
+4. Build output directory: `.` (repository root).
 5. After the first successful deployment, add `bhoomipluse.com` as a custom domain in the Pages project and follow Cloudflare's DNS instructions.
 
 The canonical URL and sitemap currently use `https://bhoomipluse.com/`. Confirm the custom domain and HTTPS are active before submitting the sitemap to search engines.
