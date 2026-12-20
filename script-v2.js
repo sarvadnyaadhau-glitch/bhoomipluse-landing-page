@@ -340,7 +340,7 @@
 
   const progressFill = document.querySelector('.scroll-progress__fill');
   const parallaxNodes = reduceMotionQuery.matches ? [] : [
-    ...document.querySelectorAll('.showcase-image > img, .india-image > img, .gallery-card > img, .field-section-photo')
+    ...document.querySelectorAll('.showcase-image > img, .india-image > img, .gallery-card > img, .field-section-photo, .intel-panel--ai')
   ];
   parallaxNodes.forEach(node => node.classList.add('parallax-media'));
 
