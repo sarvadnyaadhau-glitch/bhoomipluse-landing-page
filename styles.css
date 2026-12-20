@@ -311,3 +311,40 @@ html.js .reveal-item.is-visible{opacity:1;transform:translateY(0)}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
   html.js .reveal-item{opacity:1;transform:none;transition:none}
 }
+
+/* Interactive WebGL field visualisation */
+.hero-3d-frame,.soil-3d-frame{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 48% 35%,#5a7944 0%,#28442f 46%,#132a1e 100%)}
+.hero-3d-frame{height:510px;min-height:510px;border-radius:3px 3px 34px 3px;box-shadow:0 28px 65px rgba(30,55,35,.17)}
+.hero-3d-frame canvas,.soil-3d-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:pan-y}
+.hero-3d-frame:after,.soil-3d-frame:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(14,32,21,.15),transparent 38%,rgba(12,29,19,.42))}
+.scene-grid-glow{position:absolute;inset:0;z-index:0;opacity:.28;pointer-events:none;background-image:linear-gradient(rgba(221,237,193,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(221,237,193,.12) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000,transparent 90%)}
+.scene-callout{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:9px 12px;background:rgba(18,40,26,.72);color:#f4f5e8;border:1px solid rgba(226,239,207,.2);backdrop-filter:blur(12px);font:800 7px var(--sans);letter-spacing:1px}
+.scene-callout-top{top:20px;left:19px}
+.scene-callout-bottom{right:18px;bottom:69px;align-items:flex-start}
+.scene-callout-bottom>b{font:800 20px var(--display);color:var(--acid)}
+.scene-callout-bottom span{font-size:7px;line-height:1.5}
+.scene-callout-bottom small{font-size:6px;color:#c6d2b9}
+.callout-pulse{width:7px;height:7px;background:var(--acid);border-radius:50%;box-shadow:0 0 0 5px rgba(198,223,112,.14)}
+.hero-3d-frame .photo-caption{z-index:3}
+.hero-3d-frame .scene-fallback-note,.soil-3d-frame .scene-fallback-note{position:absolute;z-index:4;left:15px;right:15px;bottom:45px;color:white;font-size:10px;line-height:1.5;background:rgba(15,35,22,.82);padding:10px}
+.hero-3d-frame.scene-fallback canvas,.soil-3d-frame.scene-fallback canvas{display:none}
+.soil-3d-frame{min-height:470px;background:radial-gradient(ellipse at 50% 35%,#7d6947 0%,#4d3b2d 52%,#20291f 100%)}
+.soil-scene-label{position:absolute;z-index:3;left:23px;bottom:23px;display:flex;flex-direction:column;gap:7px;color:#fff}
+.soil-scene-label span{font:800 7px var(--sans);letter-spacing:1.2px;color:var(--acid)}
+.soil-scene-label b{font:400 22px var(--serif);letter-spacing:.1px}
+.soil-3d-frame .scene-grid-glow{opacity:.12}
+@media(max-width:1050px){
+  .hero-3d-frame{height:455px;min-height:455px}
+  .soil-3d-frame{min-height:415px}
+}
+@media(max-width:760px){
+  .hero-3d-frame{height:390px;min-height:390px;border-radius:2px 2px 22px 2px}
+  .scene-callout-top{top:12px;left:11px;font-size:6px}
+  .scene-callout-bottom{right:10px;bottom:59px}
+  .soil-3d-frame{min-height:340px}
+  .soil-scene-label{left:15px;bottom:17px}
+  .soil-scene-label b{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-3d-frame canvas,.soil-3d-frame canvas{touch-action:pan-y}
+}
