@@ -1,7 +1,16 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import { RoundedBoxGeometry } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const textureLoader = new THREE.TextureLoader();
+textureLoader.setCrossOrigin("anonymous");
+
+const SOIL_TEXTURES = {
+  color: "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt/dirt_diff_2k.jpg",
+  normal: "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt/dirt_nor_gl_2k.jpg",
+  roughness: "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt/dirt_rough_2k.jpg"
+};
 
 function makeMaterial(color, roughness = 0.82, extra = {}) {
   return new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.03, ...extra });
@@ -17,154 +26,384 @@ function addBox(parent, geometry, material, position, rotation = null) {
   return mesh;
 }
 
-function addBranch(parent, start, end, radius, material, radialSegments = 5) {
+function addBranch(parent, start, end, radius, material, radialSegments = 6) {
   const a = new THREE.Vector3(...start);
   const b = new THREE.Vector3(...end);
   const direction = new THREE.Vector3().subVectors(b, a);
   const length = direction.length();
   if (length < 0.001) return;
   const mesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(radius * 0.58, radius, length, radialSegments),
+    new THREE.CylinderGeometry(radius * 0.62, radius, length, radialSegments),
     material
   );
   mesh.position.copy(a).add(b).multiplyScalar(0.5);
   mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
   mesh.castShadow = true;
   parent.add(mesh);
+  return mesh;
 }
 
-function addPlant(parent, x, z, topY, scale = 1, rootMaterial) {
-  const green = makeMaterial("#547d3d", 0.78);
-  const leafLight = makeMaterial("#9ab85d", 0.73);
-  const leafDark = makeMaterial("#376d38", 0.8);
-  const stemHeight = 0.48 * scale;
-  addBranch(parent, [x, topY, z], [x + 0.015, topY + stemHeight, z], 0.025 * scale, green, 6);
+function createLeafGeometry() {
+  const positions = [];
+  const indices = [];
+  const rows = 12;
+  const cols = 6;
+  for (let row = 0; row <= rows; row++) {
+    const t = row / rows;
+    const width = Math.pow(Math.sin(Math.PI * t), 0.72) * 0.105;
+    const bend = 0.055 * t * t;
+    for (let col = 0; col <= cols; col++) {
+      const u = (col / cols) * 2 - 1;
+      positions.push(
+        u * width,
+        t * 0.36,
+        bend + (1 - u * u) * 0.025 * Math.sin(Math.PI * t)
+      );
+    }
+  }
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const a = row * (cols + 1) + col;
+      const b = a + cols + 1;
+      indices.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+const leafGeometry = createLeafGeometry();
 
-  const leafGeo = new THREE.SphereGeometry(1, 8, 6);
-  const leaves = [
-    [-0.18, 0.19, 0.01, -0.5],
-    [0.17, 0.29, 0.03, 0.48],
-    [-0.15, 0.39, -0.03, 0.7],
-    [0.12, 0.46, -0.02, -0.55]
-  ];
-  leaves.forEach(([dx, dy, dz, rz], i) => {
-    const leaf = new THREE.Mesh(leafGeo, i % 2 ? leafDark : leafLight);
-    leaf.position.set(x + dx * scale, topY + dy * scale, z + dz * scale);
-    leaf.scale.set(0.075 * scale, 0.23 * scale, 0.035 * scale);
-    leaf.rotation.z = rz;
-    leaf.rotation.x = (i % 2 ? 0.35 : -0.3);
+function addPlant(parent, x, z, topY, scale = 1, rootMaterial) {
+  const stem = makeMaterial("#355d34", 0.78);
+  const leafA = makeMaterial("#719747", 0.76, { side: THREE.DoubleSide });
+  const leafB = makeMaterial("#a2bd63", 0.74, { side: THREE.DoubleSide });
+  addBranch(parent, [x, topY, z], [x + 0.012, topY + 0.49 * scale, z], 0.022 * scale, stem, 7);
+
+  const leafAngles = [-0.72, 0.75, -0.5, 0.62, -0.23, 0.22];
+  leafAngles.forEach((angle, i) => {
+    const leaf = new THREE.Mesh(leafGeometry, i % 2 ? leafA : leafB);
+    leaf.position.set(x, topY + (0.05 + (i % 3) * 0.115) * scale, z);
+    leaf.rotation.z = angle;
+    leaf.rotation.x = (i % 2 ? 0.32 : -0.35) + (i > 3 ? 0.22 : 0);
+    leaf.scale.setScalar(scale * (i < 2 ? 1 : 0.84));
     leaf.castShadow = true;
     parent.add(leaf);
   });
 
-  // Visible branching roots under the topsoil make the cutaway read as 3D.
-  const rootStart = [x, topY - 0.02, z];
+  // Branching taproots are visible in the exposed soil section.
+  const rootStart = [x, topY - 0.025, z];
   const roots = [
-    [x - 0.22 * scale, topY - 0.34 * scale, z + 0.05],
-    [x + 0.18 * scale, topY - 0.40 * scale, z - 0.11],
-    [x - 0.08 * scale, topY - 0.63 * scale, z - 0.14],
-    [x + 0.11 * scale, topY - 0.78 * scale, z + 0.17]
+    [x - 0.20 * scale, topY - 0.35 * scale, z + 0.05],
+    [x + 0.17 * scale, topY - 0.43 * scale, z - 0.11],
+    [x - 0.075 * scale, topY - 0.68 * scale, z - 0.15],
+    [x + 0.11 * scale, topY - 0.78 * scale, z + 0.16]
   ];
   roots.forEach((end, i) => {
-    addBranch(parent, rootStart, end, 0.013 * scale, rootMaterial, 5);
+    addBranch(parent, rootStart, end, 0.012 * scale, rootMaterial, 5);
     if (i < 3) {
-      addBranch(parent, end, [end[0] + (i - 1) * 0.13, end[1] - 0.18 * scale, end[2] + 0.09], 0.007 * scale, rootMaterial, 4);
+      addBranch(parent, end, [end[0] + (i - 1) * 0.11, end[1] - 0.16 * scale, end[2] + 0.075], 0.0065 * scale, rootMaterial, 5);
     }
   });
 }
 
-function addSoilSlab(parent, width = 6.5, depth = 4.45, topY = 0.82) {
+function makeSoilMaterial(color, roughness = 0.96) {
+  const material = new THREE.MeshStandardMaterial({
+    color,
+    roughness,
+    metalness: 0,
+    bumpScale: 0.045
+  });
+  material.userData.soilMaterial = true;
+  return material;
+}
+
+function addSoilSlab(parent, width = 6.5, depth = 4.45, topY = 0.82, soilMaterials = []) {
   const layers = [
-    { center: topY - 0.22, color: "#59412b" },
-    { center: topY - 0.67, color: "#765034" },
-    { center: topY - 1.12, color: "#a06e43" },
-    { center: topY - 1.57, color: "#c08c59" }
+    { center: topY - 0.22, color: "#745239" },
+    { center: topY - 0.67, color: "#80583a" },
+    { center: topY - 1.12, color: "#986b45" },
+    { center: topY - 1.57, color: "#b78350" }
   ];
-  layers.forEach(layer => {
-    addBox(parent, new THREE.BoxGeometry(width, 0.455, depth), makeMaterial(layer.color), [0, layer.center, 0]);
+  layers.forEach((layer, index) => {
+    const material = makeSoilMaterial(layer.color);
+    soilMaterials.push(material);
+    addBox(parent, new THREE.BoxGeometry(width, 0.455, depth), material, [0, layer.center, 0]);
   });
 
-  // Thin strata lines on the exposed front face.
   const frontZ = depth / 2 + 0.009;
   [topY - 0.445, topY - 0.895, topY - 1.345].forEach((y, index) => {
-    addBox(parent, new THREE.BoxGeometry(width * 0.995, 0.018, 0.018), makeMaterial(["#8a6745", "#b27d4e", "#d3a16d"][index]), [0, y, frontZ]);
+    addBox(parent, new THREE.BoxGeometry(width * 0.995, 0.018, 0.018), makeMaterial(["#8d6948", "#ab7c50", "#c89968"][index]), [0, y, frontZ]);
   });
 
-  // Pebbles and organic texture on the front cut face.
-  const pebbleMat = [makeMaterial("#b28b62"), makeMaterial("#493a2d"), makeMaterial("#d0a777")];
-  for (let i = 0; i < 40; i++) {
+  const pebbleMaterials = [makeMaterial("#b28b62"), makeMaterial("#493a2d"), makeMaterial("#d0a777")];
+  for (let i = 0; i < 55; i++) {
     const x = -width / 2 + 0.16 + Math.random() * (width - 0.32);
     const y = topY - 0.15 - Math.random() * 1.63;
-    const r = 0.018 + Math.random() * 0.035;
-    const pebble = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), pebbleMat[i % pebbleMat.length]);
-    pebble.position.set(x, y, frontZ + 0.015);
+    const r = 0.016 + Math.random() * 0.036;
+    const pebble = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), pebbleMaterials[i % pebbleMaterials.length]);
+    pebble.position.set(x, y, frontZ + 0.016);
     pebble.rotation.set(Math.random(), Math.random(), Math.random());
     parent.add(pebble);
   }
 
-  // Surface layer.
-  addBox(parent, new THREE.BoxGeometry(width + 0.04, 0.09, depth + 0.04), makeMaterial("#344b2e"), [0, topY + 0.015, 0]);
-  const furrowMat = makeMaterial("#61794a");
+  // A subdivided topsoil plane catches the PBR soil maps and soft shadows.
+  const surfaceGeometry = new THREE.PlaneGeometry(width + 0.04, depth + 0.04, 38, 26);
+  const vertices = surfaceGeometry.attributes.position;
+  for (let i = 0; i < vertices.count; i++) {
+    const x = vertices.getX(i);
+    const y = vertices.getY(i);
+    const undulation = Math.sin(x * 2.3) * 0.012 + Math.cos(y * 2.8) * 0.009 + Math.sin((x + y) * 4.5) * 0.004;
+    vertices.setZ(i, undulation);
+  }
+  surfaceGeometry.computeVertexNormals();
+  const topMaterial = makeSoilMaterial("#536e3a", 0.92);
+  soilMaterials.push(topMaterial);
+  const surface = new THREE.Mesh(surfaceGeometry, topMaterial);
+  surface.rotation.x = -Math.PI / 2;
+  surface.position.y = topY + 0.07;
+  surface.receiveShadow = true;
+  parent.add(surface);
+
+  const furrowMat = makeMaterial("#728a4d", 0.97);
   for (let i = -2; i <= 2; i++) {
-    addBox(parent, new THREE.BoxGeometry(width - 0.42, 0.016, 0.035), furrowMat, [0, topY + 0.067, i * 0.72]);
+    addBox(parent, new THREE.BoxGeometry(width - 0.55, 0.012, 0.028), furrowMat, [0, topY + 0.078, i * 0.72]);
   }
 }
 
+function addSoilTextures(materials, root) {
+  const diffuse = textureLoader.load(SOIL_TEXTURES.color, texture => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(2.8, 1.8);
+    materials.forEach(material => {
+      material.map = texture;
+      material.needsUpdate = true;
+    });
+  }, undefined, () => root.classList.add("texture-fallback"));
+
+  const normal = textureLoader.load(SOIL_TEXTURES.normal, texture => {
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(2.8, 1.8);
+    materials.forEach(material => {
+      material.normalMap = texture;
+      material.normalScale = new THREE.Vector2(0.46, 0.46);
+      material.needsUpdate = true;
+    });
+  }, undefined, () => root.classList.add("texture-fallback"));
+
+  const roughness = textureLoader.load(SOIL_TEXTURES.roughness, texture => {
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(2.8, 1.8);
+    materials.forEach(material => {
+      material.roughnessMap = texture;
+      material.needsUpdate = true;
+    });
+  }, undefined, () => root.classList.add("texture-fallback"));
+
+  return [diffuse, normal, roughness];
+}
+
+function createSensorScreen() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#14251c";
+  ctx.fillRect(0, 0, 512, 256);
+  ctx.fillStyle = "#d2e887";
+  ctx.font = "700 36px Arial";
+  ctx.fillText("SENSOTECH", 28, 60);
+  ctx.fillStyle = "#9eb38c";
+  ctx.font = "20px Arial";
+  ctx.fillText("SOIL INTELLIGENCE", 30, 93);
+  ctx.strokeStyle = "#587250";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(28, 120);
+  ctx.lineTo(484, 120);
+  ctx.stroke();
+  ctx.fillStyle = "#edf2df";
+  ctx.font = "22px Arial";
+  ctx.fillText("GROUND SENSOR", 30, 160);
+  ctx.fillStyle = "#c4dd76";
+  ctx.fillRect(30, 184, 180, 9);
+  ctx.fillStyle = "#50654a";
+  ctx.fillRect(218, 184, 265, 9);
+  ctx.fillStyle = "#9fb293";
+  ctx.font = "17px Arial";
+  ctx.fillText("CONCEPT DEVICE · NOT LIVE DATA", 30, 226);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
 function addSensor(parent, x, z, topY) {
-  const steel = makeMaterial("#bdc5bd", 0.29, { metalness: 0.58 });
-  const dark = makeMaterial("#1e3027", 0.4, { metalness: 0.18 });
-  const lime = makeMaterial("#d1e77e", 0.34, { emissive: "#8fae39", emissiveIntensity: 0.14 });
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.068, 1.02, 16), steel);
-  shaft.position.set(x, topY - 0.14, z);
+  const steel = makeMaterial("#c6cec4", 0.28, { metalness: 0.62 });
+  const dark = makeMaterial("#1b2d22", 0.32, { metalness: 0.22 });
+  const lime = makeMaterial("#d5e98a", 0.28, { emissive: "#8fae39", emissiveIntensity: 0.18 });
+  const accent = makeMaterial("#536b4a", 0.48, { metalness: 0.2 });
+
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.075, 1.22, 24), steel);
+  shaft.position.set(x, topY - 0.18, z);
   shaft.castShadow = true;
   parent.add(shaft);
 
-  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.12, 20), dark);
-  collar.position.set(x, topY + 0.4, z);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.078, 0.2, 20), steel);
+  tip.position.set(x, topY - 0.86, z);
+  tip.rotation.x = Math.PI;
+  parent.add(tip);
+
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.12, 28), dark);
+  collar.position.set(x, topY + 0.41, z);
   parent.add(collar);
 
-  const head = addBox(parent, new THREE.BoxGeometry(0.34, 0.36, 0.27), steel, [x, topY + 0.62, z]);
-  head.rotation.y = -0.12;
+  const head = new THREE.Mesh(new RoundedBoxGeometry(0.52, 0.58, 0.38, 5, 0.055), steel);
+  head.position.set(x, topY + 0.79, z);
+  head.rotation.y = -0.13;
+  head.castShadow = true;
+  parent.add(head);
 
-  const display = addBox(parent, new THREE.BoxGeometry(0.205, 0.125, 0.018), dark, [x, topY + 0.65, z + 0.141]);
-  display.rotation.y = -0.12;
-  const status = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), lime);
-  status.position.set(x + 0.105, topY + 0.55, z + 0.145);
+  const face = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.23, 0.025, 4, 0.014), dark);
+  face.position.set(x, topY + 0.82, z + 0.2);
+  face.rotation.y = -0.13;
+  parent.add(face);
+
+  const screenTexture = createSensorScreen();
+  const display = new THREE.Mesh(new THREE.PlaneGeometry(0.29, 0.145), new THREE.MeshBasicMaterial({ map: screenTexture }));
+  display.position.set(x, topY + 0.85, z + 0.215);
+  display.rotation.y = -0.13;
+  parent.add(display);
+
+  // Front screws and a soft status ring make the housing read as a designed instrument.
+  const screwMaterial = makeMaterial("#75847c", 0.25, { metalness: 0.75 });
+  [[-0.19,0.21],[0.19,0.21],[-0.19,-0.21],[0.19,-0.21]].forEach(([dx,dy]) => {
+    const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,0.012,12),screwMaterial);
+    screw.rotation.x = Math.PI / 2;
+    screw.position.set(x + dx, topY + 0.79 + dy, z + 0.205);
+    parent.add(screw);
+  });
+
+  const status = new THREE.Mesh(new THREE.SphereGeometry(0.035, 14, 10), lime);
+  status.position.set(x + 0.18, topY + 0.56, z + 0.18);
   parent.add(status);
-
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.055, 20), lime);
-  top.position.set(x, topY + 0.83, z);
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.065, 24), lime);
+  top.position.set(x, topY + 1.095, z);
   parent.add(top);
 
-  // Probe tips are deliberately visible beneath the cutaway surface.
-  [-0.35, -0.68].forEach(y => {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.012, 7, 16), dark);
+  const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.018, 0.23, 8), accent);
+  antenna.position.set(x - 0.15, topY + 1.18, z);
+  parent.add(antenna);
+
+  // A small cable exits the side of the enclosure and runs down to the buried probe.
+  const cableCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(x + 0.22, topY + 0.7, z),
+    new THREE.Vector3(x + 0.42, topY + 0.52, z + 0.05),
+    new THREE.Vector3(x + 0.37, topY + 0.18, z + 0.11),
+    new THREE.Vector3(x + 0.18, topY - 0.16, z + 0.13)
+  ]);
+  const cable = new THREE.Mesh(new THREE.TubeGeometry(cableCurve, 32, 0.018, 7, false), dark);
+  parent.add(cable);
+
+  [-0.37, -0.64].forEach(y => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.014, 8, 20), dark);
     ring.rotation.x = Math.PI / 2;
     ring.position.set(x, topY + y, z);
     parent.add(ring);
   });
 }
 
-function addOrbitingSatellite(parent) {
-  const orbitMat = new THREE.MeshBasicMaterial({ color: "#d8e99c", transparent: true, opacity: 0.55 });
-  const orbit = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.012, 6, 90), orbitMat);
-  orbit.position.set(1.25, 2.18, -0.2);
+function addSatellite(parent) {
+  const satellite = new THREE.Group();
+  const metal = makeMaterial("#d9dfd2", 0.28, { metalness: 0.72 });
+  const panel = makeMaterial("#233e58", 0.32, { metalness: 0.42 });
+  const frame = makeMaterial("#a5b1a4", 0.32, { metalness: 0.66 });
+  const body = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.28, 0.31, 4, 0.035), metal);
+  satellite.add(body);
+
+  const panelGeometry = new THREE.BoxGeometry(0.72, 0.025, 0.43);
+  [-0.58, 0.58].forEach(offset => {
+    const solar = new THREE.Mesh(panelGeometry, panel);
+    solar.position.x = offset;
+    satellite.add(solar);
+    for (let i = -2; i <= 2; i++) {
+      const line = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.01, 0.41), frame);
+      line.position.set(offset + i * 0.12, 0.018, 0);
+      satellite.add(line);
+    }
+    const edge = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.034, 0.018), frame);
+    edge.position.set(offset, 0.005, 0.21);
+    satellite.add(edge);
+  });
+
+  const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008,0.35,8),metal);
+  antenna.position.set(0,0.28,0);
+  satellite.add(antenna);
+  const dish = new THREE.Mesh(new THREE.SphereGeometry(0.11,16,10,0,Math.PI*2,0,Math.PI/2),makeMaterial("#d5ddcf",0.25,{metalness:0.45}));
+  dish.position.set(0.16,-0.14,0.13);
+  dish.rotation.x = Math.PI;
+  satellite.add(dish);
+
+  satellite.position.set(1.15, 2.32, -0.45);
+  satellite.rotation.set(0.52, 0.45, -0.42);
+  parent.add(satellite);
+
+  const orbit = new THREE.Mesh(
+    new THREE.TorusGeometry(1.76, 0.012, 7, 120),
+    new THREE.MeshBasicMaterial({ color: "#d8e99c", transparent: true, opacity: 0.54 })
+  );
+  orbit.position.copy(satellite.position);
   orbit.rotation.set(1.08, 0.2, -0.38);
   parent.add(orbit);
+  return { satellite, orbit };
+}
 
-  const satellite = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 0.22), makeMaterial("#d5d9cc", 0.35, { metalness: 0.5 }));
-  satellite.add(body);
-  const panelMat = makeMaterial("#344d69", 0.42, { metalness: 0.35 });
-  const panelA = addBox(satellite, new THREE.BoxGeometry(0.48, 0.025, 0.21), panelMat, [-0.34, 0, 0]);
-  const panelB = addBox(satellite, new THREE.BoxGeometry(0.48, 0.025, 0.21), panelMat, [0.34, 0, 0]);
-  const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.22, 6), makeMaterial("#e5e9dc", 0.3, { metalness: 0.6 }));
-  antenna.position.y = 0.16;
-  satellite.add(antenna);
-  satellite.position.set(1.25, 2.18, -0.2);
-  satellite.rotation.set(0.5, 0.5, -0.45);
-  parent.add(satellite);
-  return { orbit, satellite };
+function addTrees(parent) {
+  const trunk = makeMaterial("#65452c", 0.95);
+  const crownMats = ["#365d36","#476f3e","#5b7d45"].map(color => makeMaterial(color,0.9));
+  const positions = [[-3.1,-1.65],[-3.2,1.35],[3.05,-1.65],[3.15,1.4],[-2.6,2.0],[2.65,2.0]];
+  positions.forEach(([x,z],i) => {
+    addBranch(parent,[x,0.85,z],[x,1.35,z],0.075,trunk,7);
+    for (let j=0;j<3;j++) {
+      const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34 + (j%2)*0.08,2),crownMats[(i+j)%3]);
+      crown.position.set(x + (j-1)*0.13,1.5 + j*0.11,z + (j%2)*0.11);
+      crown.scale.set(1,1.12,0.95);
+      crown.castShadow=true;
+      parent.add(crown);
+    }
+  });
+}
+
+function addAtmosphere(scene) {
+  const glow = new THREE.PointLight("#d0e78a", 1.25, 18);
+  glow.position.set(-3, 4, -2);
+  scene.add(glow);
+  const warm = new THREE.DirectionalLight("#fff0d5", 3.3);
+  warm.position.set(-4, 8, 6);
+  warm.castShadow = true;
+  warm.shadow.mapSize.set(1024,1024);
+  warm.shadow.camera.left=-8; warm.shadow.camera.right=8;
+  warm.shadow.camera.top=8; warm.shadow.camera.bottom=-8;
+  scene.add(warm);
+  scene.add(new THREE.HemisphereLight("#f5f4e3","#61402c",2.0));
+  const fill = new THREE.DirectionalLight("#c9dfa7",1.15);
+  fill.position.set(6,4,-5);
+  scene.add(fill);
+}
+
+function addDust(parent) {
+  const group = new THREE.Group();
+  const material = new THREE.MeshBasicMaterial({color:"#edf3ce",transparent:true,opacity:0.62});
+  for(let i=0;i<28;i++){
+    const size=0.012+Math.random()*0.02;
+    const dust=new THREE.Mesh(new THREE.SphereGeometry(size,6,5),material);
+    dust.position.set((Math.random()-0.5)*7.8,1.05+Math.random()*2.5,(Math.random()-0.5)*5.8);
+    group.add(dust);
+  }
+  parent.add(group);
+  return group;
 }
 
 function buildScene(root, mode) {
@@ -172,16 +411,13 @@ function buildScene(root, mode) {
   if (!canvas || !window.WebGLRenderingContext) throw new Error("WebGL is unavailable");
 
   const renderer = new THREE.WebGLRenderer({
-    canvas,
-    alpha: true,
-    antialias: true,
-    powerPreference: "high-performance"
+    canvas, alpha: true, antialias: true, powerPreference: "high-performance"
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.55));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
   renderer.setSize(root.clientWidth, root.clientHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.18;
+  renderer.toneMappingExposure = 1.22;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -189,135 +425,111 @@ function buildScene(root, mode) {
   const camera = new THREE.PerspectiveCamera(34, root.clientWidth / root.clientHeight, 0.1, 80);
   const group = new THREE.Group();
   scene.add(group);
+  addAtmosphere(scene);
 
-  scene.add(new THREE.HemisphereLight("#f4f0da", "#60412c", 2.05));
-  const key = new THREE.DirectionalLight("#fff1d1", 3.1);
-  key.position.set(-4, 8, 6);
-  key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.camera.left = -8;
-  key.shadow.camera.right = 8;
-  key.shadow.camera.top = 8;
-  key.shadow.camera.bottom = -8;
-  scene.add(key);
-  const fill = new THREE.DirectionalLight("#c7e7a2", 1.15);
-  fill.position.set(6, 4, -5);
-  scene.add(fill);
-  const rim = new THREE.PointLight("#b7d56d", 1.4, 15);
-  rim.position.set(0, 3.5, -3);
-  scene.add(rim);
-
+  const soilMaterials = [];
+  const width = mode === "cutaway" ? 6.25 : 6.7;
+  const depth = mode === "cutaway" ? 4.1 : 4.7;
   const topY = 0.82;
-  addSoilSlab(group, mode === "cutaway" ? 6.2 : 6.5, mode === "cutaway" ? 4.1 : 4.45, topY);
+  addSoilSlab(group,width,depth,topY,soilMaterials);
+  addSoilTextures(soilMaterials,root);
 
-  const rootMat = makeMaterial("#dfc18e", 0.9, { transparent: true, opacity: 0.88 });
-  const plantRows = mode === "cutaway" ? [-0.85, 0.35, 1.4] : [-1.45, -0.55, 0.35, 1.25];
-  plantRows.forEach((z, row) => {
-    const count = mode === "cutaway" ? 5 : 6;
-    for (let i = 0; i < count; i++) {
-      const x = -2.25 + i * (4.5 / (count - 1)) + (row % 2 ? 0.15 : 0);
-      addPlant(group, x, z, topY + 0.08, mode === "cutaway" ? 0.88 : 0.72, rootMat);
+  const rootMaterial = makeMaterial("#e1c69c",0.92,{transparent:true,opacity:0.9});
+  const rows = mode === "cutaway" ? [-0.9,0.35,1.4] : [-1.55,-0.55,0.45,1.35];
+  rows.forEach((z,row)=>{
+    const count=mode==="cutaway"?5:7;
+    for(let i=0;i<count;i++){
+      const x=-2.35+i*(4.7/(count-1))+(row%2?0.12:0);
+      addPlant(group,x,z,topY+0.085,mode==="cutaway"?0.92:0.78,rootMaterial);
     }
   });
 
-  addSensor(group, mode === "cutaway" ? 2.05 : 2.45, mode === "cutaway" ? -1.05 : 0.45, topY);
+  addSensor(group,mode==="cutaway"?2.08:2.5,mode==="cutaway"?-1.05:0.42,topY);
+  if(mode==="farm") addTrees(group);
 
-  const baseMat = makeMaterial("#d3d8c7", 0.6);
-  const pedestal = new THREE.Mesh(new THREE.BoxGeometry(7.1, 0.08, 5.0), baseMat);
-  pedestal.position.set(0, topY - 1.84, 0);
+  const pedestal = new THREE.Mesh(
+    new THREE.BoxGeometry(width+0.18,0.085,depth+0.18),
+    makeMaterial("#d8ddce",0.7)
+  );
+  pedestal.position.set(0,topY-1.84,0);
   group.add(pedestal);
 
-  const satellite = addOrbitingSatellite(group);
-  if (mode === "cutaway") {
-    satellite.satellite.scale.setScalar(0.82);
-    satellite.orbit.scale.setScalar(0.88);
+  const satellite=addSatellite(group);
+  if(mode==="cutaway"){
+    satellite.satellite.scale.setScalar(0.86);
+    satellite.orbit.scale.setScalar(0.92);
   }
+  const dust=addDust(group);
 
-  const ambientParticles = new THREE.Group();
-  const dustMat = new THREE.MeshBasicMaterial({ color: "#e6edc8", transparent: true, opacity: 0.7 });
-  for (let i = 0; i < 22; i++) {
-    const dust = new THREE.Mesh(new THREE.SphereGeometry(0.018 + Math.random() * 0.018, 6, 5), dustMat);
-    dust.position.set((Math.random() - 0.5) * 7.5, 1.1 + Math.random() * 2.1, (Math.random() - 0.5) * 5.5);
-    ambientParticles.add(dust);
-  }
-  group.add(ambientParticles);
+  const small=root.clientWidth<600;
+  camera.position.set(small?8.8:7.35,small?6.9:5.65,small?10.1:8.55);
+  camera.lookAt(0,0.2,0);
+  group.rotation.y=-0.13;
 
-  const isSmall = root.clientWidth < 600;
-  camera.position.set(isSmall ? 8.6 : 7.4, isSmall ? 6.6 : 5.6, isSmall ? 9.9 : 8.7);
-  camera.lookAt(0, 0.15, 0);
-  group.rotation.y = -0.13;
+  let pointerX=0,pointerY=0;
+  root.addEventListener("pointermove",event=>{
+    const rect=root.getBoundingClientRect();
+    pointerX=clamp(((event.clientX-rect.left)/rect.width-0.5)*0.5,-0.25,0.25);
+    pointerY=clamp(((event.clientY-rect.top)/rect.height-0.5)*0.24,-0.12,0.12);
+  },{passive:true});
+  root.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0;},{passive:true});
 
-  let pointerX = 0;
-  let pointerY = 0;
-  root.addEventListener("pointermove", event => {
-    const rect = root.getBoundingClientRect();
-    pointerX = clamp(((event.clientX - rect.left) / rect.width - 0.5) * 0.55, -0.28, 0.28);
-    pointerY = clamp(((event.clientY - rect.top) / rect.height - 0.5) * 0.28, -0.14, 0.14);
-  }, { passive: true });
-  root.addEventListener("pointerleave", () => {
-    pointerX = 0;
-    pointerY = 0;
-  }, { passive: true });
+  let visible=true;
+  const io=new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);},{threshold:0.02});
+  io.observe(root);
 
-  let visible = true;
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
-    }, { threshold: 0.03 });
-    observer.observe(root);
-  }
-
-  const resize = () => {
-    const width = root.clientWidth;
-    const height = root.clientHeight;
-    if (!width || !height) return;
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
+  const resize=()=>{
+    const w=root.clientWidth,h=root.clientHeight;
+    if(!w||!h)return;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
     camera.updateProjectionMatrix();
-    camera.position.x = width < 600 ? 8.6 : 7.4;
+    camera.position.x=w<600?8.8:7.35;
+    camera.position.y=w<600?6.9:5.65;
   };
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(root);
+  const ro=new ResizeObserver(resize);
+  ro.observe(root);
 
-  const clock = new THREE.Clock();
-  let frame = 0;
-  const render = () => {
-    frame = requestAnimationFrame(render);
-    if (!visible) return;
-    const time = clock.getElapsedTime();
-    if (!reducedMotion) {
-      group.rotation.y += (pointerX * 0.16 - group.rotation.y + Math.sin(time * 0.18) * 0.035 + 0.13) * 0.012;
-      group.rotation.x += (pointerY * 0.05 - group.rotation.x) * 0.012;
-      satellite.satellite.position.y = 2.18 + Math.sin(time * 0.72) * 0.07;
-      satellite.satellite.rotation.y += 0.0018;
-      ambientParticles.position.y = Math.sin(time * 0.4) * 0.045;
+  const clock=new THREE.Clock();
+  let frame=0;
+  const render=()=>{
+    frame=requestAnimationFrame(render);
+    if(!visible)return;
+    const time=clock.getElapsedTime();
+    if(!reducedMotion){
+      group.rotation.y+=(pointerX*0.17-group.rotation.y+Math.sin(time*0.17)*0.032+0.13)*0.012;
+      group.rotation.x+=(pointerY*0.045-group.rotation.x)*0.012;
+      satellite.satellite.position.y=2.32+Math.sin(time*0.68)*0.085;
+      satellite.satellite.rotation.y+=0.0013;
+      dust.position.y=Math.sin(time*0.34)*0.05;
     }
-    renderer.render(scene, camera);
+    renderer.render(scene,camera);
   };
   render();
 
-  return () => {
+  return ()=>{
     cancelAnimationFrame(frame);
-    resizeObserver.disconnect();
+    io.disconnect();
+    ro.disconnect();
     renderer.dispose();
-    scene.traverse(object => {
-      if (object.geometry) object.geometry.dispose();
-      if (object.material) {
-        if (Array.isArray(object.material)) object.material.forEach(material => material.dispose());
+    scene.traverse(object=>{
+      if(object.geometry)object.geometry.dispose();
+      if(object.material){
+        if(Array.isArray(object.material))object.material.forEach(m=>m.dispose());
         else object.material.dispose();
       }
     });
   };
 }
 
-document.querySelectorAll("[data-three-scene]").forEach(root => {
-  try {
-    buildScene(root, root.dataset.threeScene);
+document.querySelectorAll("[data-three-scene]").forEach(root=>{
+  try{
+    buildScene(root,root.dataset.threeScene);
     root.classList.add("scene-ready");
-  } catch (error) {
+  }catch(error){
     root.classList.add("scene-fallback");
-    const note = root.querySelector(".scene-fallback-note");
-    if (note) note.hidden = false;
-    console.warn("BHOOMIPLUSE 3D scene could not start:", error);
+    const note=root.querySelector(".scene-fallback-note");
+    if(note)note.hidden=false;
+    console.warn("BHOOMIPLUSE 3D scene could not start:",error);
   }
 });
