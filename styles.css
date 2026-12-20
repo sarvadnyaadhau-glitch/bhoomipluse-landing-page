@@ -1276,3 +1276,21 @@ html.js .founder-timeline li.reveal-item.is-visible:not(.is-current){opacity:.58
 @media(prefers-reduced-motion:reduce){
   .founder-portrait>img{transition:none!important;transform:none!important}
 }
+
+
+/* Google Flow cinematic clip — scrubbed directly by the four chapter scroll progress. */
+.experience-video{position:absolute;z-index:1;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#102319;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.experience-section.has-video .experience-video{opacity:1}
+.experience-section.has-video .experience-fallback{opacity:0}
+.experience-section.video-error .experience-video{display:none}
+.experience-section.video-error .experience-fallback{opacity:.92}
+.experience-section.is-static .experience-video{display:none}
+.experience-section.is-static .experience-fallback{opacity:.92}
+.experience-scene:after{z-index:2}
+.scene-topline,.scene-labels,.scene-footnote{z-index:4}
+@media(max-width:760px){.experience-video{object-position:center}}
+@media(prefers-reduced-motion:reduce){
+ .experience-video{transition:none!important}
+ .experience-section.has-video .experience-video{opacity:0}
+ .experience-section.has-video .experience-fallback{opacity:.92}
+}
