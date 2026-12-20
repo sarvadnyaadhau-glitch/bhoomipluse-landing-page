@@ -736,3 +736,17 @@ html.js .reveal-item.is-visible{opacity:1;transform:translateY(0)}
  .reveal-item,.reveal-item[data-reveal-from="left"],.reveal-item[data-reveal-from="right"]{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;clip-path:none!important}
  .parallax-media,.gallery-card img.parallax-media,.gallery-card:hover img.parallax-media,.field-section-photo.parallax-media{transform:none!important}
 }
+
+
+/* Ensure the premium reveal system wins over legacy responsive reveal rules */
+html.js .reveal-item{opacity:0;transform:translate3d(0,24px,0);filter:blur(3px);transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .78s cubic-bezier(.2,.7,.2,1),filter .72s ease;transition-delay:var(--reveal-delay,0ms)}
+html.js .reveal-item.is-visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+html.js .reveal-item[data-reveal-from="left"]{transform:translate3d(-28px,8px,0)}
+html.js .reveal-item[data-reveal-from="right"]{transform:translate3d(28px,8px,0)}
+html.js .reveal-item[data-reveal-from="left"].is-visible,html.js .reveal-item[data-reveal-from="right"].is-visible{transform:translate3d(0,0,0)}
+@media(max-width:760px){
+ html.js .reveal-item{opacity:0;transform:translate3d(0,16px,0);filter:blur(1.5px);transition:opacity .65s ease,transform .68s cubic-bezier(.2,.7,.2,1),filter .65s ease;transition-delay:var(--reveal-delay,0ms)}
+ html.js .reveal-item.is-visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+ html.js .reveal-item[data-reveal-from="left"],html.js .reveal-item[data-reveal-from="right"]{transform:translate3d(0,16px,0)}
+ html.js .reveal-item[data-reveal-from="left"].is-visible,html.js .reveal-item[data-reveal-from="right"].is-visible{transform:translate3d(0,0,0)}
+}
