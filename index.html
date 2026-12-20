@@ -232,10 +232,10 @@
         <div class="intelligence-heading"><h2>Four sources of<br><em>field information.</em></h2><p>Each source has a different role. SENSOTECH is being developed to keep ground measurements, satellite observations and weather context distinct, then use available evidence to support interpretation.</p></div>
         <div class="intelligence-layout">
           <div class="intelligence-tabs" role="tablist" aria-label="SENSOTECH data layers">
-            <button class="intel-tab active" type="button" role="tab" id="tab-soil" aria-selected="true" aria-controls="panel-soil" data-panel="soil"><span>01</span><span><b>Ground sensor</b><small>What is measured below?</small></span><i>↗</i></button>
-            <button class="intel-tab" type="button" role="tab" id="tab-satellite" aria-selected="false" aria-controls="panel-satellite" data-panel="satellite" tabindex="-1"><span>02</span><span><b>Satellite</b><small>What is changing above?</small></span><i>↗</i></button>
-            <button class="intel-tab" type="button" role="tab" id="tab-weather" aria-selected="false" aria-controls="panel-weather" data-panel="weather" tabindex="-1"><span>03</span><span><b>Weather</b><small>What are the conditions?</small></span><i>↗</i></button>
-            <button class="intel-tab" type="button" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" data-panel="ai" tabindex="-1"><span>04</span><span><b>AI-assisted analysis</b><small>What might the evidence mean?</small></span><i>↗</i></button>
+            <button class="intel-tab active" data-intel-scroll-step="0" type="button" role="tab" id="tab-soil" aria-selected="true" aria-controls="panel-soil" data-panel="soil"><span>01</span><span><b>Ground sensor</b><small>What is measured below?</small></span><i>↗</i></button>
+            <button class="intel-tab" data-intel-scroll-step="1" type="button" role="tab" id="tab-satellite" aria-selected="false" aria-controls="panel-satellite" data-panel="satellite" tabindex="-1"><span>02</span><span><b>Satellite</b><small>What is changing above?</small></span><i>↗</i></button>
+            <button class="intel-tab" data-intel-scroll-step="2" type="button" role="tab" id="tab-weather" aria-selected="false" aria-controls="panel-weather" data-panel="weather" tabindex="-1"><span>03</span><span><b>Weather</b><small>What are the conditions?</small></span><i>↗</i></button>
+            <button class="intel-tab" data-intel-scroll-step="3" type="button" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" data-panel="ai" tabindex="-1"><span>04</span><span><b>AI-assisted analysis</b><small>What might the evidence mean?</small></span><i>↗</i></button>
           </div>
           <div class="intel-detail">
             <div class="intel-detail-top"><span>DATA LAYER / <b id="layer-number">01</b></span><span class="concept-pill">CONCEPT EXPLORER</span></div>
@@ -272,7 +272,12 @@
       <div class="field-section-photo" aria-hidden="true"></div>
       <div class="container field-section-inner">
         <div class="field-copy"><p class="kicker kicker-light">Built around field conditions</p><h2>Built around Indian<br><em>farm conditions.</em></h2><p>Soils, crops, rainfall, irrigation and field practices differ by region. BHOOMIPLUSE is developing tools with local conditions and data limits in view.</p><a class="button button-light" href="https://sensotech.pages.dev/" target="_blank" rel="noopener noreferrer">Explore the platform <span>↗</span></a></div>
-        <div class="field-note-card"><span>Working principle</span><b>Keep measurements<br>separate from estimates.</b><p>Each insight should make clear whether information was measured, observed remotely or inferred.</p></div>
+        <div class="field-context-list" aria-label="Field conditions that shape agricultural decisions">
+          <article class="field-context-card is-current" data-field-step="0"><span>01 / SOIL &amp; TERRAIN</span><b>Every field starts<br>with its own ground.</b><p>Soil texture, drainage, slope and preparation can change how water moves and how a crop responds.</p></article>
+          <article class="field-context-card" data-field-step="1"><span>02 / CROP &amp; SEASON</span><b>The same advice<br>does not fit every stage.</b><p>Crop choice, growth stage and local farming practices shape which observations are relevant.</p></article>
+          <article class="field-context-card" data-field-step="2"><span>03 / RAINFALL &amp; WATER</span><b>Conditions change<br>what the field needs.</b><p>Rainfall, irrigation and temperature add context to observations and should be considered with their location and timing.</p></article>
+          <aside class="field-note-card"><span>Working principle</span><b>Keep measurements<br>separate from estimates.</b><p>Each insight should make clear whether information was measured, observed remotely or inferred.</p></aside>
+        </div>
       </div>
     </section>
 
@@ -281,22 +286,27 @@
       <div class="container">
         <div class="section-label"><span>04 / In the field</span><span>Agriculture varies from field to field</span></div>
         <div class="gallery-heading"><h2>Field conditions<br><em>shape decisions.</em></h2><p>These photographs show the agricultural settings that inform our work. They are representative editorial images, not SENSOTECH test sites or customer farms.</p></div>
-        <div class="gallery-grid">
-          <figure class="gallery-card gallery-card-main">
-            <img src="https://images.unsplash.com/photo-1761839257961-4dce65b72d99?auto=format&fit=crop&w=1800&q=85" alt="Aerial view of farm vehicles moving between rows of crops during field operations" loading="lazy" decoding="async">
-            <figcaption><span>Field operations / 01</span><b>Field work changes with crop and season</b></figcaption>
-            <a class="gallery-credit" href="https://unsplash.com/photos/tractor-harvesting-crops-in-a-field-DdcWKBbJeEI" target="_blank" rel="noopener noreferrer">Photo: Land O'Lakes, Inc. / Unsplash ↗</a>
-          </figure>
-          <figure class="gallery-card gallery-card-tall">
-            <img src="https://images.unsplash.com/photo-1717992609715-c4fdae4faadf?auto=format&fit=crop&w=1200&q=85" alt="Top-down view of a tractor planting rows in an agricultural field" loading="lazy" decoding="async">
-            <figcaption><span>Farm operations / 02</span><b>Field patterns from above</b></figcaption>
-            <a class="gallery-credit" href="https://unsplash.com/photos/an-aerial-view-of-a-tractor-in-a-field-V4hsLw82RzE" target="_blank" rel="noopener noreferrer">Photo: Loren King / Unsplash ↗</a>
-          </figure>
-          <figure class="gallery-card gallery-card-wide">
-            <img src="https://images.unsplash.com/photo-1738243266471-5efc4b4383bf?auto=format&fit=crop&fm=jpg&q=85&w=1400" alt="An Indian farmer in a green field holding a young plant" loading="lazy" decoding="async">
-            <figcaption><span>People / 03</span><b>Agricultural technology should support the people who grow our food</b></figcaption>
-            <a class="gallery-credit" href="https://unsplash.com/photos/a-group-of-people-standing-in-a-field-of-tall-grass-jpw86y1hlo0" target="_blank" rel="noopener noreferrer">Photo: EqualStock / Unsplash ↗</a>
-          </figure>
+        <div class="gallery-story">
+          <div class="gallery-pin">
+          <div class="gallery-grid">
+            <figure class="gallery-card gallery-card-main">
+              <img src="https://images.unsplash.com/photo-1761839257961-4dce65b72d99?auto=format&fit=crop&w=1800&q=85" alt="Aerial view of farm vehicles moving between rows of crops during field operations" loading="lazy" decoding="async">
+              <figcaption><span>Field operations / 01</span><b>Field work changes with crop and season</b></figcaption>
+              <a class="gallery-credit" href="https://unsplash.com/photos/tractor-harvesting-crops-in-a-field-DdcWKBbJeEI" target="_blank" rel="noopener noreferrer">Photo: Land O'Lakes, Inc. / Unsplash ↗</a>
+            </figure>
+            <figure class="gallery-card gallery-card-tall">
+              <img src="https://images.unsplash.com/photo-1717992609715-c4fdae4faadf?auto=format&fit=crop&w=1200&q=85" alt="Top-down view of a tractor planting rows in an agricultural field" loading="lazy" decoding="async">
+              <figcaption><span>Farm operations / 02</span><b>Field patterns from above</b></figcaption>
+              <a class="gallery-credit" href="https://unsplash.com/photos/an-aerial-view-of-a-tractor-in-a-field-V4hsLw82RzE" target="_blank" rel="noopener noreferrer">Photo: Loren King / Unsplash ↗</a>
+            </figure>
+            <figure class="gallery-card gallery-card-wide">
+              <img src="https://images.unsplash.com/photo-1738243266471-5efc4b4383bf?auto=format&fit=crop&fm=jpg&q=85&w=1400" alt="An Indian farmer in a green field holding a young plant" loading="lazy" decoding="async">
+              <figcaption><span>People / 03</span><b>Agricultural technology should support the people who grow our food</b></figcaption>
+              <a class="gallery-credit" href="https://unsplash.com/photos/a-group-of-people-standing-in-a-field-of-tall-grass-jpw86y1hlo0" target="_blank" rel="noopener noreferrer">Photo: EqualStock / Unsplash ↗</a>
+            </figure>
+          </div>
+            <div class="gallery-rail" aria-hidden="true"><span>SCROLL TO EXPLORE</span><div class="gallery-rail-track"><i></i></div><b class="gallery-counter">01 / 03</b></div>
+          </div>
         </div>
       </div>
     </section>
@@ -307,10 +317,14 @@
         <div class="india-grid">
           <div class="india-image">
             <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=1500&q=85" alt="Rows of green crops across a cultivated agricultural field" loading="lazy" decoding="async">
-            <div class="india-image-label"><span>AGRICULTURE / INDIA</span><span>CROP ROWS / FIELD CONTEXT</span></div>
+            <div class="india-focus-readout" aria-hidden="true">01 / LOCAL CONTEXT</div><div class="india-image-progress" aria-hidden="true"><span></span></div><div class="india-image-label"><span>AGRICULTURE / INDIA</span><span>CROP ROWS / FIELD CONTEXT</span></div>
             <a class="photo-credit" href="https://unsplash.com/photos/a-young-green-seedling-growing-from-dark-soil-4KnaYSLHnAI" target="_blank" rel="noopener noreferrer">Photo: Pranav Gavali / Unsplash ↗</a>
           </div>
-          <div class="india-copy"><p class="kicker">Why BHOOMIPLUSE exists</p><h2>Built for the<br><em>variety of Indian farms.</em></h2><p>Agricultural tools should do more than display information. They should explain where data comes from, what it can indicate and what still needs to be checked in the field.</p><div class="india-points"><div><span>01</span><b>Local context first</b></div><div><span>02</span><b>Useful over impressive</b></div><div><span>03</span><b>Evidence before assumptions</b></div></div></div>
+          <div class="india-copy"><p class="kicker">Why BHOOMIPLUSE exists</p><h2>Built for the<br><em>variety of Indian farms.</em></h2><p>Agricultural tools should do more than display information. They should explain where data comes from, what it can indicate and what still needs to be checked in the field.</p><div class="india-points">
+              <article class="india-point is-current" data-india-step="0"><span>01</span><div><b>Local context first</b><small>Understand the crop, soil, water, season and location before interpreting a signal.</small></div></article>
+              <article class="india-point" data-india-step="1"><span>02</span><div><b>Useful over impressive</b><small>Make the information understandable and relevant to a real farm decision—not just visually complex.</small></div></article>
+              <article class="india-point" data-india-step="2"><span>03</span><div><b>Evidence before assumptions</b><small>Show the source and limits of an insight, and make it clear what still needs to be checked in the field.</small></div></article>
+            </div></div>
         </div>
       </div>
     </section>
