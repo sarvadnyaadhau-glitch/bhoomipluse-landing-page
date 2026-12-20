@@ -231,7 +231,7 @@
   };
 
   const startFieldVideo = () => {
-    if (hasInlineFieldVideoController || farmVideoRequested || !farmVideo || farmStaticMode) return;
+    if (hasInlineFieldVideoController || farmVideoRequested || !farmVideo) return;
     const streamUrl = farmVideo.dataset.streamSrc;
     if (!streamUrl) {
       farmExperience?.classList.add('video-error');
@@ -256,15 +256,15 @@
       farmExperience?.classList.remove('has-video');
       console.warn('BHOOMIPLUSE field video could not be decoded; showing the conceptual SVG fallback.', farmVideo.error?.code || 'unknown media error');
     }, { once: true });
-    farmVideo.src = streamUrl;
+    if (farmVideo.getAttribute('src') !== streamUrl) farmVideo.src = streamUrl;
     farmVideo.load();
     if (farmVideo.readyState >= 2) showDecodedFrame();
   };
 
   if (farmExperience && farmStage) {
-    if (farmStaticMode) {
-      farmExperience.classList.add('is-static');
-    } else if ('IntersectionObserver' in window) {
+    // Reduced-motion users still get the decoded opening frame; only scroll scrubbing is paused.
+    if (farmStaticMode) farmExperience.classList.add('is-static');
+    if ('IntersectionObserver' in window) {
       const farmLoader = new IntersectionObserver(entries => {
         if (!entries.some(entry => entry.isIntersecting)) return;
         startFieldVideo();
