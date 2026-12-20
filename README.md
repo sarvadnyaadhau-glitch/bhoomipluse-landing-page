@@ -52,3 +52,13 @@ The "intelligence loop" section uses a lazily loaded, scroll-scrubbed Three.js W
 The 3D module imports the pinned Three.js release from jsDelivr. If WebGL initialization fails or the module cannot load, the SVG fallback remains visible. Native document scrolling is retained; the site does not hijack or smooth-scroll the page.
 
 Founder storytelling is principle-led rather than milestone-led: no dates, awards, credentials, customer counts, testimonials or personal origin claims are displayed unless separately verified and approved.
+
+## Lower-page scroll storytelling
+
+The lower half of the landing page continues the same editorial motion system:
+- The four-source explainer uses tall, scroll-aware source selectors beside a pinned detail panel; users can still select a source by click or keyboard.
+- Field context is presented as three chapters: soil and terrain, crop and season, and rainfall and water. The field principle card remains distinct from these contextual factors.
+- The editorial photo gallery advances horizontally on desktop as the user scrolls vertically. It falls back to a normal image grid on mobile and when reduced motion is requested.
+- The India-focus image stays in view while the three principles advance, with a matching visual index.
+- The founder working approach uses a vertical evidence-led timeline; FAQ answers retain native HTML details/summary interaction.
+- All scroll effects are progressive enhancements. Native page scrolling remains intact, and reduced-motion visitors retain readable static content.
