@@ -81,18 +81,54 @@
     });
   });
 
-  // Scroll-led story banners: gently reveal each scene as it enters the viewport.
+  // Reveal each full-screen banner and its copy continuously as the user scrolls.
   const storyBanners = [...document.querySelectorAll('.story-banner')];
-  if ('IntersectionObserver' in window && storyBanners.length) {
-    const storyObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => entry.target.classList.toggle('is-active', entry.isIntersecting));
-    }, { threshold: 0.42 });
-    storyBanners.forEach((banner, index) => {
-      if (index === 0) banner.classList.add('is-active');
-      storyObserver.observe(banner);
-    });
-  } else {
-    storyBanners.forEach(banner => banner.classList.add('is-active'));
+  if (storyBanners.length) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let storyFrame = 0;
+
+    const updateStoryProgress = () => {
+      storyFrame = 0;
+      const viewportHeight = Math.max(window.innerHeight, 1);
+
+      storyBanners.forEach(banner => {
+        const rect = banner.getBoundingClientRect();
+        const progress = reducedMotion
+          ? 1
+          : Math.max(0, Math.min(1, (viewportHeight - rect.top) / viewportHeight));
+
+        banner.style.setProperty('--story-progress', progress.toFixed(3));
+        banner.style.setProperty('--story-image-scale', (1.08 - progress * 0.08).toFixed(3));
+
+        const copy = banner.querySelector('.story-copy');
+        if (!copy || reducedMotion) return;
+
+        [...copy.children].forEach((item, index) => {
+          const startAt = Math.min(index * 0.085, 0.55);
+          const itemProgress = Math.max(0, Math.min(1, (progress - startAt) / 0.34));
+          item.style.setProperty('--story-item-opacity', itemProgress.toFixed(3));
+          item.style.setProperty('--story-item-y', `${((1 - itemProgress) * 22).toFixed(1)}px`);
+        });
+      });
+    };
+
+    const scheduleStoryProgress = () => {
+      if (storyFrame) return;
+      storyFrame = window.requestAnimationFrame(updateStoryProgress);
+    };
+
+    updateStoryProgress();
+    window.addEventListener('scroll', scheduleStoryProgress, { passive: true });
+    window.addEventListener('resize', scheduleStoryProgress, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const storyObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.target.classList.toggle('is-active', entry.isIntersecting));
+      }, { threshold: 0.08 });
+      storyBanners.forEach(banner => storyObserver.observe(banner));
+    } else {
+      storyBanners.forEach(banner => banner.classList.add('is-active'));
+    }
   }
 
   const revealTargets = document.querySelectorAll(
