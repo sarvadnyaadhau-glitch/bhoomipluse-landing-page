@@ -1,5 +1,4 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-import { RoundedBoxGeometry } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -11,6 +10,32 @@ const SOIL_TEXTURES = {
   normal: "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt/dirt_nor_gl_2k.jpg",
   roughness: "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt/dirt_rough_2k.jpg"
 };
+
+function createRoundedBoxGeometry(width, height, depth, radius) {
+  const r = Math.min(radius, width * 0.24, height * 0.24);
+  const shape = new THREE.Shape();
+  shape.moveTo(-width / 2 + r, -height / 2);
+  shape.lineTo(width / 2 - r, -height / 2);
+  shape.quadraticCurveTo(width / 2, -height / 2, width / 2, -height / 2 + r);
+  shape.lineTo(width / 2, height / 2 - r);
+  shape.quadraticCurveTo(width / 2, height / 2, width / 2 - r, height / 2);
+  shape.lineTo(-width / 2 + r, height / 2);
+  shape.quadraticCurveTo(-width / 2, height / 2, -width / 2, height / 2 - r);
+  shape.lineTo(-width / 2, -height / 2 + r);
+  shape.quadraticCurveTo(-width / 2, -height / 2, -width / 2 + r, -height / 2);
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth: Math.max(0.02, depth - r * 0.5),
+    bevelEnabled: true,
+    bevelSegments: 3,
+    steps: 1,
+    bevelSize: r * 0.18,
+    bevelThickness: r * 0.18,
+    curveSegments: 8
+  });
+  geometry.translate(0, 0, -depth / 2);
+  geometry.computeVertexNormals();
+  return geometry;
+}
 
 function makeMaterial(color, roughness = 0.82, extra = {}) {
   return new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.03, ...extra });
@@ -265,13 +290,13 @@ function addSensor(parent, x, topY, cutFaceZ) {
   collar.position.set(x, topY + 0.41, z);
   parent.add(collar);
 
-  const head = new THREE.Mesh(new RoundedBoxGeometry(0.52, 0.58, 0.38, 5, 0.055), steel);
+  const head = new THREE.Mesh(createRoundedBoxGeometry(0.52, 0.58, 0.38, 0.055), steel);
   head.position.set(x, topY + 0.79, z);
   head.rotation.y = -0.13;
   head.castShadow = true;
   parent.add(head);
 
-  const face = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.23, 0.025, 4, 0.014), dark);
+  const face = new THREE.Mesh(createRoundedBoxGeometry(0.34, 0.23, 0.025, 0.014), dark);
   face.position.set(x, topY + 0.82, z + 0.2);
   face.rotation.y = -0.13;
   parent.add(face);
@@ -325,7 +350,7 @@ function addSatellite(parent) {
   const metal = makeMaterial("#d9dfd2", 0.28, { metalness: 0.72 });
   const panel = makeMaterial("#233e58", 0.32, { metalness: 0.42 });
   const frame = makeMaterial("#a5b1a4", 0.32, { metalness: 0.66 });
-  const body = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.28, 0.31, 4, 0.035), metal);
+  const body = new THREE.Mesh(createRoundedBoxGeometry(0.34, 0.28, 0.31, 0.035), metal);
   satellite.add(body);
 
   const panelGeometry = new THREE.BoxGeometry(0.72, 0.025, 0.43);
@@ -539,7 +564,10 @@ document.querySelectorAll("[data-three-scene]").forEach(root=>{
   }catch(error){
     root.classList.add("scene-fallback");
     const note=root.querySelector(".scene-fallback-note");
-    if(note)note.hidden=false;
+    if(note){
+      note.hidden=false;
+      note.textContent = "3D preview unavailable: " + (error && error.message ? error.message : "WebGL could not start") + ". Please check browser graphics support.";
+    }
     console.warn("BHOOMIPLUSE 3D scene could not start:",error);
   }
 });
