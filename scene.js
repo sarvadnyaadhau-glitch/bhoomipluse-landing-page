@@ -566,7 +566,7 @@ document.querySelectorAll("[data-three-scene]").forEach(root=>{
     const note=root.querySelector(".scene-fallback-note");
     if(note){
       note.hidden=false;
-      note.textContent = "3D preview unavailable: " + (error && error.message ? error.message : "WebGL could not start") + ". Please check browser graphics support.";
+      note.textContent = "Interactive 3D is unavailable here — showing the field visual instead.";
     }
     console.warn("BHOOMIPLUSE 3D scene could not start:",error);
   }
