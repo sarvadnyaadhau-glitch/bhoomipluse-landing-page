@@ -1,0 +1,19 @@
+# BHOOMIPLUSE
+
+> BHOOMIPLUSE is building practical technology for smarter agriculture.
+
+## Organization
+- Name: BHOOMIPLUSE
+- Website: https://bhoomipluse.com/
+- Founder: Vanshal Adhau
+- Focus: Agricultural technology, soil intelligence and data-informed farm decision support.
+
+## Product
+- Name: SENSOTECH
+- Website: https://sensotech.pages.dev/
+- Description: An evolving AI-powered soil and farm intelligence platform being developed by BHOOMIPLUSE.
+- Product direction: Bring together available soil-sensor readings, satellite observations, local weather context and AI-assisted analysis.
+- Important limitation: Satellite imagery does not directly measure soil NPK, pH or electrical conductivity. Soil parameters require appropriate ground measurements or validated methods.
+
+## Accuracy note
+SENSOTECH is an evolving platform. Available features and insights depend on the data sources connected to a field. Do not assume every described capability is fully deployed or available for every user.
