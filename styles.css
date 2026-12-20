@@ -626,7 +626,7 @@ html.js .reveal-item.is-visible{opacity:1;transform:translateY(0)}
 .site-header--over-banner .menu-toggle span{background:#fff}
 .site-header--over-banner .primary-nav a[aria-current="location"]:not(.nav-cta){color:#fff}
 .hero-story-sequence{position:relative;isolation:isolate;background:var(--forest-deep)}
-.story-banner{--story-progress:1;--story-image-scale:1.08;position:sticky;top:0;display:block;height:100svh;min-height:620px;overflow:hidden;border:0;background:#182c20;clip-path:inset(0 0 calc((1 - var(--story-progress,1))*100%) 0)}
+.story-banner{--story-progress:1;--story-reveal-bottom:0%;--story-image-scale:1.08;position:sticky;top:0;display:block;height:100svh;min-height:620px;overflow:hidden;border:0;background:#182c20;clip-path:inset(0 0 var(--story-reveal-bottom,0%) 0)}
 .story-banner:nth-child(1){z-index:1}
 .story-banner:nth-child(2){z-index:2}
 .story-banner:nth-child(3){z-index:3}
