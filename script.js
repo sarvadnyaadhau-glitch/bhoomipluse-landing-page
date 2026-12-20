@@ -68,6 +68,20 @@
     });
   });
 
+  // Scroll-led story banners: gently reveal each scene as it enters the viewport.
+  const storyBanners = [...document.querySelectorAll('.story-banner')];
+  if ('IntersectionObserver' in window && storyBanners.length) {
+    const storyObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.classList.toggle('is-active', entry.isIntersecting));
+    }, { threshold: 0.42 });
+    storyBanners.forEach((banner, index) => {
+      if (index === 0) banner.classList.add('is-active');
+      storyObserver.observe(banner);
+    });
+  } else {
+    storyBanners.forEach(banner => banner.classList.add('is-active'));
+  }
+
   const revealTargets = document.querySelectorAll(
     '.section-label,.manifesto-grid,.platform-showcase,.intelligence-heading,' +
     '.intelligence-layout,.accuracy-note,.field-copy,.field-note-card,.india-grid,' +
