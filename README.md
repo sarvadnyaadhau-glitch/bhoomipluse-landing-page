@@ -44,3 +44,11 @@ Photographs are used under the Unsplash License and are representative editorial
 
 ## Design craft and attribution
 This interface refinement uses the audit sequence and design principles from **Unslop** by Damir Sokolovsky, adapted under CC BY 4.0: https://github.com/heydamir/unslop
+
+## Scroll-driven 3D experience
+
+The "intelligence loop" section uses a lazily loaded, scroll-scrubbed Three.js WebGL scene to explain the relationship between ground measurements, satellite observations, local weather and AI-assisted interpretation. Three.js loads only as the section approaches the viewport; reduced-motion and Save-Data visitors receive a static SVG illustration. The scene is conceptual, not a live farm digital twin, sensor design or real data view.
+
+The 3D module imports the pinned Three.js release from jsDelivr. If WebGL initialization fails or the module cannot load, the SVG fallback remains visible. Native document scrolling is retained; the site does not hijack or smooth-scroll the page.
+
+Founder storytelling is principle-led rather than milestone-led: no dates, awards, credentials, customer counts, testimonials or personal origin claims are displayed unless separately verified and approved.
