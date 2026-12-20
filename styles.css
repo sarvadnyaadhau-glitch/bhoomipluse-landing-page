@@ -2,7 +2,7 @@
   --ink:#17231c;--ink-soft:#344238;--forest:#1f3c2c;--forest-deep:#14291e;
   --leaf:#55764b;--acid:#c6df70;--acid-pale:#e5edbf;--paper:#f3f2eb;--paper-2:#e8eade;
   --white:#fbfbf5;--muted:#69766b;--line:#d4d8ca;--rust:#c86b48;
-  --sans:"DM Sans",sans-serif;--display:"Plus Jakarta Sans",sans-serif;--serif:"DM Serif Display",Georgia,serif;
+  --sans:"DM Sans",sans-serif;--display:"DM Sans",sans-serif;--serif:"DM Serif Display",Georgia,serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:82px}
@@ -672,3 +672,21 @@ html.js .reveal-item.is-visible{opacity:1;transform:translateY(0)}
  *,*::before,*::after{transition:none!important;animation:none!important}
  html.js .reveal-item{opacity:1;transform:none;transition:none}
 }
+
+
+/* Final Unslop cleanup: keep product visuals, remove ornamental effects */
+.hero-signal-strip{position:relative;left:auto;bottom:auto;width:100%;margin:0;padding:14px 16px;background:var(--white);border:1px solid var(--line);border-top:0;border-radius:0;box-shadow:none}
+.hero-floating-card{display:none}
+.founder-monogram:before,.founder-monogram:after{display:none}
+.founder-monogram>i{display:none}
+.founder-principle{margin:0;border-left:2px solid var(--forest);padding:2px 0 2px 14px;font:500 14px/1.7 var(--sans);color:var(--forest)}
+.founder-content blockquote{display:none}
+.inline-link span,.faq-list summary span{color:var(--forest)}
+.manifesto h2 em,.intelligence-heading h2 em,.field-copy h2 em,.india-copy h2 em,.founder-content h2 em,.faq-grid h2 em,.gallery-heading h2 em{color:var(--leaf)}
+.hero-3d-frame.scene-fallback{background:#e4e7dc url("https://images.unsplash.com/photo-1707811179851-c1f93698ad46?auto=format&fit=crop&w=1600&q=85") center 42%/cover}
+.soil-3d-frame.scene-fallback{background:#e4e7dc url("https://images.unsplash.com/photo-1767457108672-79c6dd48a165?auto=format&fit=crop&w=1400&q=85") center 48%/cover}
+.hero-3d-frame.scene-fallback:after,.soil-3d-frame.scene-fallback:after{display:none}
+.hero-3d-frame.scene-fallback .scene-fallback-note,.soil-3d-frame.scene-fallback .scene-fallback-note{background:rgba(244,243,237,.94);color:var(--forest);border:1px solid var(--line)}
+.photo-gradient,.showcase-image-shade,.india-image:after{background:rgba(17,37,24,.28)}
+.gallery-card:after{background:rgba(12,31,20,.32)}
+.field-section-photo{background-image:url("https://images.unsplash.com/photo-1774695475379-88e1351e4922?auto=format&fit=crop&w=1900&q=85");background-color:var(--forest-deep);background-blend-mode:multiply;opacity:.32}
