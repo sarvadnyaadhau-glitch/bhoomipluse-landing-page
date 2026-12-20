@@ -76,7 +76,7 @@ function createLeafGeometry() {
 }
 const leafGeometry = createLeafGeometry();
 
-function addPlant(parent, x, z, topY, scale = 1, rootMaterial) {
+function addPlant(parent, x, z, topY, scale = 1, rootMaterial, rootFaceZ = null) {
   const stem = makeMaterial("#355d34", 0.78);
   const leafA = makeMaterial("#719747", 0.76, { side: THREE.DoubleSide });
   const leafB = makeMaterial("#a2bd63", 0.74, { side: THREE.DoubleSide });
@@ -93,20 +93,23 @@ function addPlant(parent, x, z, topY, scale = 1, rootMaterial) {
     parent.add(leaf);
   });
 
-  // Branching taproots are visible in the exposed soil section.
-  const rootStart = [x, topY - 0.025, z];
-  const roots = [
-    [x - 0.20 * scale, topY - 0.35 * scale, z + 0.05],
-    [x + 0.17 * scale, topY - 0.43 * scale, z - 0.11],
-    [x - 0.075 * scale, topY - 0.68 * scale, z - 0.15],
-    [x + 0.11 * scale, topY - 0.78 * scale, z + 0.16]
-  ];
-  roots.forEach((end, i) => {
-    addBranch(parent, rootStart, end, 0.012 * scale, rootMaterial, 5);
-    if (i < 3) {
-      addBranch(parent, end, [end[0] + (i - 1) * 0.11, end[1] - 0.16 * scale, end[2] + 0.075], 0.0065 * scale, rootMaterial, 5);
-    }
-  });
+  // Only selected front-row crops expose roots on the cut face.
+  // This keeps the root network visible instead of hiding it inside the soil block.
+  if (rootFaceZ !== null) {
+    const rootStart = [x, topY - 0.025, rootFaceZ];
+    const roots = [
+      [x - 0.24 * scale, topY - 0.32 * scale, rootFaceZ + 0.014],
+      [x + 0.20 * scale, topY - 0.39 * scale, rootFaceZ + 0.018],
+      [x - 0.08 * scale, topY - 0.66 * scale, rootFaceZ + 0.022],
+      [x + 0.12 * scale, topY - 0.78 * scale, rootFaceZ + 0.01]
+    ];
+    roots.forEach((end, i) => {
+      addBranch(parent, rootStart, end, 0.014 * scale, rootMaterial, 6);
+      if (i < 3) {
+        addBranch(parent, end, [end[0] + (i - 1) * 0.14, end[1] - 0.18 * scale, rootFaceZ + 0.03], 0.0075 * scale, rootMaterial, 5);
+      }
+    });
+  }
 }
 
 function makeSoilMaterial(color, roughness = 0.96) {
@@ -240,7 +243,9 @@ function createSensorScreen() {
   return texture;
 }
 
-function addSensor(parent, x, z, topY) {
+function addSensor(parent, x, topY, cutFaceZ) {
+  // The model is offset just in front of the exposed cut plane so the probe remains visible.
+  const z = cutFaceZ + 0.075;
   const steel = makeMaterial("#c6cec4", 0.28, { metalness: 0.62 });
   const dark = makeMaterial("#1b2d22", 0.32, { metalness: 0.22 });
   const lime = makeMaterial("#d5e98a", 0.28, { emissive: "#8fae39", emissiveIntensity: 0.18 });
@@ -436,15 +441,20 @@ function buildScene(root, mode) {
 
   const rootMaterial = makeMaterial("#e1c69c",0.92,{transparent:true,opacity:0.9});
   const rows = mode === "cutaway" ? [-0.9,0.35,1.4] : [-1.55,-0.55,0.45,1.35];
+  const exposedRootFace = depth / 2 + 0.035;
   rows.forEach((z,row)=>{
     const count=mode==="cutaway"?5:7;
     for(let i=0;i<count;i++){
       const x=-2.35+i*(4.7/(count-1))+(row%2?0.12:0);
-      addPlant(group,x,z,topY+0.085,mode==="cutaway"?0.92:0.78,rootMaterial);
+      const exposeRoots = row === rows.length - 1 && [1,3,5].includes(i);
+      addPlant(
+        group,x,z,topY+0.085,mode==="cutaway"?0.92:0.78,rootMaterial,
+        exposeRoots ? exposedRootFace : null
+      );
     }
   });
 
-  addSensor(group,mode==="cutaway"?2.08:2.5,mode==="cutaway"?-1.05:0.42,topY);
+  addSensor(group,mode==="cutaway"?2.08:2.5,topY,depth/2+0.025);
   if(mode==="farm") addTrees(group);
 
   const pedestal = new THREE.Mesh(
