@@ -701,7 +701,8 @@ html.js .reveal-item.is-visible{opacity:1;transform:translateY(0)}
 /* Site-wide scroll experience: progress, depth, and deliberate reveals */
 .scroll-progress{position:fixed;z-index:120;top:0;left:0;right:0;height:2px;pointer-events:none;background:rgba(39,69,49,.08)}
 .scroll-progress__fill{display:block;width:100%;height:100%;background:var(--acid);transform:scaleX(0);transform-origin:left center;will-change:transform}
-.site-header:not(.site-header--over-banner)~.scroll-progress .scroll-progress__fill{background:var(--forest)}
+.scroll-progress__fill{background:var(--forest)}
+.scroll-progress--on-dark .scroll-progress__fill{background:var(--acid)}
 .reveal-item{opacity:0;transform:translate3d(0,24px,0);filter:blur(3px);transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .78s cubic-bezier(.2,.7,.2,1),filter .72s ease;transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform,filter}
 .reveal-item.is-visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
 .reveal-item[data-reveal-from="left"]{transform:translate3d(-28px,8px,0);clip-path:inset(0 0 0 0)}
@@ -712,7 +713,8 @@ html.js .reveal-item.is-visible{opacity:1;transform:translateY(0)}
 .gallery-card:hover img.parallax-media{transform:translate3d(0,var(--scroll-shift,0px),0) scale(1.04)}
 .field-section-photo.parallax-media{transform:translate3d(0,var(--scroll-shift,0px),0) scale(1.08)}
 .section-label{position:relative}
-.section-label:after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:1px;background:var(--forest);transform:scaleX(var(--section-line-progress,1));transform-origin:left center}
+.section-label:after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:1px;background:var(--forest);transform:scaleX(0);transform-origin:left center;transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.section-label.is-visible:after{transform:scaleX(1)}
 .panel-item,.india-points>div,.faq-list details{transition:border-color .25s ease,background-color .25s ease}
 .panel-item:hover{background:rgba(255,255,255,.035)}
 .intel-tab,.gallery-card,.india-image,.showcase-image,.field-note-card{transform:translateZ(0)}
@@ -724,6 +726,7 @@ html.js .reveal-item.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:760px){
  .scroll-progress{height:2px}
  .reveal-item{transform:translate3d(0,16px,0);filter:blur(1.5px)}
+ .section-label:after{transition:none}
  .reveal-item[data-reveal-from="left"],.reveal-item[data-reveal-from="right"]{transform:translate3d(0,16px,0)}
  .reveal-item[data-reveal-from="left"].is-visible,.reveal-item[data-reveal-from="right"].is-visible{transform:translate3d(0,0,0)}
  .parallax-media,.gallery-card img.parallax-media,.gallery-card:hover img.parallax-media,.field-section-photo.parallax-media{transform:none!important}
