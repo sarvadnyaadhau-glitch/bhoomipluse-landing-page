@@ -277,12 +277,38 @@
       const nodes = [...document.querySelectorAll(selector)];
       if (!nodes.length) return;
       const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add(className); });
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          if (selector === '.closing') {
+            entry.target.classList.add(className);
+          } else {
+            nodes.forEach(node => node.classList.toggle(className, node === entry.target));
+          }
+        });
       }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
       nodes.forEach(node => observer.observe(node));
     });
   } else {
     editorialSelectors.forEach(([selector, className]) => document.querySelectorAll(selector).forEach(node => node.classList.add(className)));
+  }
+
+
+  // Keep the image-side India chapter label in sync with the reading step.
+  const indiaPoints = [...document.querySelectorAll('.india-point')];
+  const indiaReadout = document.querySelector('.india-focus-readout');
+  const indiaProgress = document.querySelector('.india-image-progress span');
+  const indiaChapterNames = ['LOCAL CONTEXT','USEFUL DESIGN','EVIDENCE FIRST'];
+  if (indiaPoints.length && 'IntersectionObserver' in window && !reduceMotionQuery.matches) {
+    const indiaStoryObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const index = indiaPoints.indexOf(entry.target);
+        indiaPoints.forEach((node, i) => node.classList.toggle('is-current', i === index));
+        if (indiaReadout) indiaReadout.textContent = String(index + 1).padStart(2,'0') + ' / ' + indiaChapterNames[index];
+        if (indiaProgress) indiaProgress.style.transform = 'scaleX(' + ((index + 1) / indiaPoints.length) + ')';
+      });
+    }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
+    indiaPoints.forEach(node => indiaStoryObserver.observe(node));
   }
 
   // Desktop gallery: vertical scroll advances a pinned horizontal image story.
