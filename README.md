@@ -43,3 +43,9 @@ Photographs are used under the Unsplash License and are representative editorial
 - No generated chat image or flattened website screenshot is used as the 3D experience.
 - Three.js is loaded as a pinned browser module from jsDelivr. Browsers without WebGL receive a readable fallback message.
 - Scene labels explicitly mark the visual as conceptual, not live sensor or satellite data.
+
+
+## Visual asset notes
+- The interactive Three.js cutaways now use Poly Haven's CC0 "Dirt" PBR material maps for albedo, OpenGL normal and roughness, loaded as browser textures with a procedural colour fallback.
+- The 3D sensor is a conceptual SENSOTECH device visual, not a dimensional/engineering render of the final hardware.
+- The field photo mosaic uses Unsplash images under the Unsplash License. Credits and source pages are recorded in `ATTRIBUTIONS.md`.
