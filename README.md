@@ -37,19 +37,10 @@ SENSOTECH is described as an evolving platform. All interface visuals are illust
 Photographs are used under the Unsplash License and are representative editorial imagery, not photographs of BHOOMIPLUSE customers, staff or SENSOTECH field tests.
 
 
-## 3D visual layer
-- `scene.js` renders interactive 3D agricultural field and soil cutaway scenes with Three.js.
-- The scenes are generated as real-time WebGL geometry: crops, visible root systems, soil strata, and a conceptual sensor probe.
-- No generated chat image or flattened website screenshot is used as the 3D experience.
-- Three.js is loaded as a pinned browser module from jsDelivr. Browsers without WebGL receive a readable fallback message.
-- Scene labels explicitly mark the visual as conceptual, not live sensor or satellite data.
-
-
-## Visual asset notes
-- The interactive Three.js cutaways now use Poly Haven's CC0 "Dirt" PBR material maps for albedo, OpenGL normal and roughness, loaded as browser textures with a procedural colour fallback.
-- The 3D sensor is a conceptual SENSOTECH device visual, not a dimensional/engineering render of the final hardware.
-- The field photo mosaic uses Unsplash images under the Unsplash License. Credits and source pages are recorded in `ATTRIBUTIONS.md`.
-
+## Photography
+- The hero, SENSOTECH platform and India-focus sections use real agricultural photographs with responsive image crops.
+- Photographs are representative editorial imagery, not SENSOTECH hardware renders, customer farms or field-test evidence.
+- Image sources and credits are recorded in `ATTRIBUTIONS.md`.
 
 ## Design craft and attribution
 This interface refinement uses the audit sequence and design principles from **Unslop** by Damir Sokolovsky, adapted under CC BY 4.0: https://github.com/heydamir/unslop
