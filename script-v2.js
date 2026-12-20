@@ -200,8 +200,7 @@
   let farmLastProgress = -1;
   let farmVideoProgress = 0;
   let farmVideoRequested = false;
-  const farmSaveData = Boolean(navigator.connection && navigator.connection.saveData);
-  const farmStaticMode = reduceMotionQuery.matches || farmSaveData;
+  const farmStaticMode = reduceMotionQuery.matches;
 
   const syncFieldVideo = progress => {
     farmVideoProgress = Math.max(0, Math.min(1, progress));
@@ -240,21 +239,26 @@
     }
     farmVideoRequested = true;
     farmVideo.preload = 'auto';
-    farmVideo.addEventListener('loadedmetadata', () => syncFieldVideo(farmVideoProgress), { once: true });
-    farmVideo.addEventListener('loadeddata', () => {
+    const showDecodedFrame = () => {
       farmExperience?.classList.add('has-video');
-      syncFieldVideo(farmVideoProgress);
+      farmExperience?.classList.remove('video-error');
       farmVideo.pause();
-    }, { once: true });
+      syncFieldVideo(farmVideoProgress);
+    };
+    farmVideo.addEventListener('loadedmetadata', () => syncFieldVideo(farmVideoProgress), { once: true });
+    farmVideo.addEventListener('loadeddata', showDecodedFrame, { once: true });
+    farmVideo.addEventListener('canplay', showDecodedFrame, { once: true });
     farmVideo.addEventListener('seeked', () => {
       if (Math.abs((farmVideoProgress * farmVideo.duration) - farmVideo.currentTime) > 0.16) syncFieldVideo(farmVideoProgress);
     });
     farmVideo.addEventListener('error', () => {
       farmExperience?.classList.add('video-error');
       farmExperience?.classList.remove('has-video');
+      console.warn('BHOOMIPLUSE field video could not be decoded; showing the conceptual SVG fallback.', farmVideo.error?.code || 'unknown media error');
     }, { once: true });
     farmVideo.src = streamUrl;
     farmVideo.load();
+    if (farmVideo.readyState >= 2) showDecodedFrame();
   };
 
   if (farmExperience && farmStage) {
