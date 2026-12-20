@@ -1284,13 +1284,11 @@ html.js .founder-timeline li.reveal-item.is-visible:not(.is-current){opacity:.58
 .experience-section.has-video .experience-fallback{opacity:0}
 .experience-section.video-error .experience-video{display:none}
 .experience-section.video-error .experience-fallback{opacity:.92}
-.experience-section.is-static .experience-video{display:none}
 .experience-section.is-static .experience-fallback{opacity:.92}
 .experience-scene:after{z-index:2}
 .scene-topline,.scene-labels,.scene-footnote{z-index:4}
 @media(max-width:760px){.experience-video{object-position:center}}
+.experience-section.is-static.has-video .experience-fallback{opacity:0}
 @media(prefers-reduced-motion:reduce){
  .experience-video{transition:none!important}
- .experience-section.has-video .experience-video{opacity:0}
- .experience-section.has-video .experience-fallback{opacity:.92}
 }
