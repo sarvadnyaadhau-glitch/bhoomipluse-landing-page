@@ -1098,3 +1098,82 @@ html.js .founder-timeline li.reveal-item.is-visible:not(.is-current){opacity:.58
   .intel-panel--ai::before{transform:scale(1.03);transition:none}
   .intel-photo-credit,.field-section-credit{transition:none}
 }
+
+
+/* Four-source visual explorer — one distinct, credited image per data layer. */
+.intelligence-tabs .intel-tab{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid rgba(236,243,226,.22);background:transparent!important;color:#fff;
+  min-height:96px;box-shadow:0 8px 24px rgba(17,35,24,.08);
+  transition:transform .32s cubic-bezier(.2,.7,.2,1),border-color .28s ease,box-shadow .28s ease;
+}
+.intelligence-tabs .intel-tab::before{
+  content:"";position:absolute;z-index:-1;inset:0;background-size:cover;background-position:center;
+  transform:scale(1.025);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .35s ease;filter:saturate(.78);
+}
+.intelligence-tabs .intel-tab::after{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acid);
+  transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease;
+}
+.intelligence-tabs .intel-tab>*{position:relative;z-index:1}
+.intelligence-tabs .intel-tab>span:first-child{color:var(--acid)}
+.intelligence-tabs .intel-tab b{color:#fff}
+.intelligence-tabs .intel-tab small{color:rgba(255,255,255,.8)}
+.intelligence-tabs .intel-tab i{color:var(--acid)}
+.intelligence-tabs .intel-tab.active{color:#fff;border-color:rgba(198,217,138,.82);box-shadow:0 14px 34px rgba(8,23,14,.2),0 0 0 1px rgba(198,217,138,.16)}
+.intelligence-tabs .intel-tab.active::after{transform:scaleY(1)}
+@media(hover:hover){
+ .intelligence-tabs .intel-tab:hover{transform:translateX(5px);border-color:rgba(198,217,138,.68)}
+ .intelligence-tabs .intel-tab:hover::before{transform:scale(1.09);filter:saturate(.98)}
+}
+.intel-tab-image-soil::before{
+ background-image:linear-gradient(90deg,rgba(9,25,17,.87),rgba(9,25,17,.5)),url("https://upload.wikimedia.org/wikipedia/commons/b/b2/Byers%2C_Texas_farmer_Tommy_Henderson_inserts_a_soil_pressure_probe_in_his_no-till_dryland_wheat_field_to_test_how_loose_his_soils_are_and_for_soil_moisture._The_full_length_of_this_two_foot_probe_easily_goes_into_the_soil._%2825091239596%29.jpg");
+ background-position:center 43%;
+}
+.intel-tab-image-satellite::before{background-image:linear-gradient(90deg,rgba(9,25,17,.88),rgba(9,25,17,.48)),url("https://images.unsplash.com/photo-1759663379485-bc4755df1c02?auto=format&fit=crop&w=1100&q=78")}
+.intel-tab-image-weather::before{background-image:linear-gradient(90deg,rgba(9,25,17,.86),rgba(9,25,17,.42)),url("https://images.unsplash.com/photo-1793467408538-3df49762bb10?auto=format&fit=crop&w=1100&q=78")}
+.intel-tab-image-ai::before{background-image:linear-gradient(90deg,rgba(9,25,17,.9),rgba(9,25,17,.45)),url("https://images.unsplash.com/photo-1791394893128-f17cf56aaaaa?auto=format&fit=crop&w=1100&q=78")}
+.intel-panel--layer{
+ --intel-image:none;isolation:isolate;position:relative;width:100%;max-width:none;min-height:340px;
+ display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:clamp(23px,3.4vw,39px);
+ color:#f8f9f2;border:1px solid rgba(230,238,218,.2);background:#142b1e;
+ box-shadow:0 18px 44px rgba(15,34,22,.12),inset 0 0 0 1px rgba(255,255,255,.035);
+}
+.intel-panel--layer::before{
+ content:"";position:absolute;z-index:0;inset:-4%;pointer-events:none;
+ background-image:linear-gradient(90deg,rgba(8,25,16,.94) 0%,rgba(8,25,16,.8) 49%,rgba(8,25,16,.47) 100%),linear-gradient(0deg,rgba(8,22,14,.4),transparent 70%),var(--intel-image);
+ background-size:cover;background-position:center,center,center;
+ transform:translate3d(0,calc(var(--scroll-shift,0px) * .42),0) scale(1.075);will-change:transform;
+}
+.intel-panel--layer>*{position:relative;z-index:1}
+.intel-panel--layer .detail-icon{background:rgba(198,217,138,.13);border:1px solid rgba(228,239,210,.2);color:#e6efcf}
+.intel-panel--layer .kicker{color:var(--acid)}
+.intel-panel--layer h3{color:#fff;font-size:clamp(29px,3vw,38px)}
+.intel-panel--layer>p:not(.kicker){color:rgba(244,246,237,.86);max-width:580px}
+.intel-panel--layer .detail-foot{color:rgba(235,241,224,.8)}
+.intel-panel--soil{--intel-image:url("https://upload.wikimedia.org/wikipedia/commons/b/b2/Byers%2C_Texas_farmer_Tommy_Henderson_inserts_a_soil_pressure_probe_in_his_no-till_dryland_wheat_field_to_test_how_loose_his_soils_are_and_for_soil_moisture._The_full_length_of_this_two_foot_probe_easily_goes_into_the_soil._%2825091239596%29.jpg")}
+.intel-panel--satellite{--intel-image:url("https://images.unsplash.com/photo-1759663379485-bc4755df1c02?auto=format&fit=crop&w=1600&q=84")}
+.intel-panel--weather{--intel-image:url("https://images.unsplash.com/photo-1793467408538-3df49762bb10?auto=format&fit=crop&w=1600&q=84")}
+.intel-panel--ai{--intel-image:url("https://images.unsplash.com/photo-1791394893128-f17cf56aaaaa?auto=format&fit=crop&w=1600&q=84")}
+.intel-panel--layer.parallax-media{transform:none!important}
+.intel-panel--layer>.intel-visual-note{margin-top:17px;color:rgba(237,243,227,.76);font:700 7px/1.45 var(--sans);letter-spacing:.08em}
+.intel-panel--layer>.intel-photo-credit{
+ display:inline-flex;align-self:flex-start;width:max-content;max-width:100%;margin-top:9px;padding:7px 9px;
+ border:1px solid rgba(244,247,237,.25);background:rgba(8,24,15,.42);color:rgba(244,247,237,.9);
+ font:700 7px/1.4 var(--sans);letter-spacing:.07em;backdrop-filter:blur(10px);
+ transition:background .22s ease,color .22s ease,border-color .22s ease;
+}
+.intel-panel--layer>.intel-photo-credit:hover{color:#fff;border-color:rgba(198,217,138,.62);background:rgba(8,24,15,.72)}
+@media(max-width:760px){
+ .intelligence-tabs .intel-tab{min-height:84px;padding:12px 10px;grid-template-columns:25px 1fr 14px}
+ .intelligence-tabs .intel-tab b{font-size:10px}.intelligence-tabs .intel-tab small{font-size:8px}
+ .intel-panel--layer{min-height:370px;padding:24px 19px 25px}
+ .intel-panel--layer h3{font-size:28px}
+ .intel-panel--layer>p:not(.kicker){font-size:12px;line-height:1.75}
+ .intel-panel--layer>.intel-visual-note{font-size:7px;line-height:1.5}
+ .intel-panel--layer>.intel-photo-credit{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .intelligence-tabs .intel-tab,.intelligence-tabs .intel-tab::before,.intelligence-tabs .intel-tab::after,
+ .intel-panel--layer::before,.intel-panel--layer>.intel-photo-credit{transition:none!important;transform:none!important}
+}
