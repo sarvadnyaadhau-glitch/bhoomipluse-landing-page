@@ -35,3 +35,8 @@ These are representative photographs and remote-sensing examples. They are not B
 - Portraits of Modern Dairy, "Reviewing farm data on a laptop" — Unsplash License. Source: https://unsplash.com/photos/reviewing-farm-data-on-a-laptop-TNgegEnZaJA
 
 These four photographs are representative visual references for the explorer cards. The aerial field photograph is not a satellite product, the weather photograph is not a forecast, and the farm-data workspace is not a live SENSOTECH screen or AI output.
+
+
+## Founder portrait
+
+- Portrait of Vanshal Adhau supplied directly by the founder for the BHOOMIPLUSE founder profile. The image is used as provided, with a proportional crop to remove the camera timestamp; no synthetic portrait or identity alteration was used.
