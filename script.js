@@ -132,26 +132,95 @@
     }
   }
 
-  const revealTargets = document.querySelectorAll(
-    '.section-label,.manifesto-grid,.platform-showcase,.intelligence-heading,' +
-    '.intelligence-layout,.accuracy-note,.field-copy,.field-note-card,.india-grid,' +
-    '.founder-grid,.faq-grid,.closing-content'
-  );
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
+  // Site-wide scroll reveals: section content enters in a deliberate sequence.
+  const revealGroups = [
+    { selector: '.section-label', from: 'left' },
+    { selector: '.manifesto-grid > *', stagger: true },
+    { selector: '.platform-showcase > *', from: 'right' },
+    { selector: '.intelligence-heading > *', stagger: true },
+    { selector: '.intelligence-tabs .intel-tab', stagger: true },
+    { selector: '.intel-detail', from: 'right' },
+    { selector: '.accuracy-note' },
+    { selector: '.field-copy', from: 'left' },
+    { selector: '.field-note-card', from: 'right' },
+    { selector: '.gallery-heading > *', stagger: true },
+    { selector: '.gallery-card', stagger: true },
+    { selector: '.india-grid > *', stagger: true },
+    { selector: '.india-points > div', stagger: true },
+    { selector: '.founder-grid > *', stagger: true },
+    { selector: '.faq-grid > *', stagger: true },
+    { selector: '.faq-list details', stagger: true },
+    { selector: '.closing-content > *', stagger: true },
+    { selector: '.footer-top > *', stagger: true }
+  ];
+
+  const revealElements = new Set();
+  revealGroups.forEach(group => {
+    document.querySelectorAll(group.selector).forEach((element, index) => {
+      if (element.closest('.hero-story-sequence')) return;
+      if (revealElements.has(element)) return;
+      revealElements.add(element);
+      element.classList.add('reveal-item');
+      if (group.from) element.dataset.revealFrom = group.from;
+      if (group.stagger) element.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 85}ms`);
+    });
+  });
+
+  const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window && !reduceMotionQuery.matches) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-visible');
-        currentObserver.unobserve(entry.target);
+        observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
-
-    revealTargets.forEach((element, index) => {
-      element.classList.add('reveal-item');
-      element.style.setProperty('--reveal-delay', `${(index % 3) * 75}ms`);
-      observer.observe(element);
-    });
+    }, { threshold: 0.14, rootMargin: '0px 0px -7% 0px' });
+    revealElements.forEach(element => revealObserver.observe(element));
+  } else {
+    revealElements.forEach(element => element.classList.add('is-visible'));
   }
+
+  // One lightweight scroll loop drives page progress and image depth effects.
+  const progressFill = document.querySelector('.scroll-progress__fill');
+  const parallaxNodes = reduceMotionQuery.matches ? [] : [
+    ...document.querySelectorAll('.showcase-image > img, .india-image > img, .gallery-card > img, .field-section-photo')
+  ];
+  parallaxNodes.forEach(node => node.classList.add('parallax-media'));
+
+  let pageScrollFrame = 0;
+  const updatePageScroll = () => {
+    pageScrollFrame = 0;
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const pageProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    if (progressFill) progressFill.style.transform = `scaleX(${pageProgress.toFixed(4)})`;
+
+    if (reduceMotionQuery.matches) return;
+    const viewportHeight = Math.max(window.innerHeight, 1);
+    parallaxNodes.forEach(node => {
+      const rect = node.getBoundingClientRect();
+      if (rect.bottom < -80 || rect.top > viewportHeight + 80) return;
+      const travel = (rect.top + rect.height * 0.5 - viewportHeight * 0.5) / viewportHeight;
+      const shift = Math.max(-22, Math.min(22, -travel * 22));
+      node.style.setProperty('--scroll-shift', `${shift.toFixed(1)}px`);
+    });
+  };
+  const schedulePageScroll = () => {
+    if (pageScrollFrame) return;
+    pageScrollFrame = window.requestAnimationFrame(updatePageScroll);
+  };
+  updatePageScroll();
+  window.addEventListener('scroll', schedulePageScroll, { passive: true });
+  window.addEventListener('resize', schedulePageScroll, { passive: true });
+
+  const handleMotionPreference = event => {
+    if (!event.matches) return;
+    revealElements.forEach(element => element.classList.add('is-visible'));
+    parallaxNodes.forEach(node => node.style.removeProperty('--scroll-shift'));
+    if (progressFill) progressFill.style.transition = 'none';
+  };
+  if (reduceMotionQuery.addEventListener) reduceMotionQuery.addEventListener('change', handleMotionPreference);
+
 
   const navLinks = [...document.querySelectorAll('.primary-nav a[href^="#"]')];
   const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
