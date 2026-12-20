@@ -29,6 +29,19 @@
   }
 
 
+  // Keep the main navigation layered over the top story banners.
+  const siteHeader = document.querySelector('.site-header');
+  const storySequence = document.querySelector('.hero-story-sequence');
+  if (siteHeader && storySequence && 'IntersectionObserver' in window) {
+    const headerObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        siteHeader.classList.toggle('site-header--over-banner', entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    siteHeader.classList.add('site-header--over-banner');
+    headerObserver.observe(storySequence);
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
