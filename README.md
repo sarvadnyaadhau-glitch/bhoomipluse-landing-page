@@ -49,3 +49,7 @@ Photographs are used under the Unsplash License and are representative editorial
 - The interactive Three.js cutaways now use Poly Haven's CC0 "Dirt" PBR material maps for albedo, OpenGL normal and roughness, loaded as browser textures with a procedural colour fallback.
 - The 3D sensor is a conceptual SENSOTECH device visual, not a dimensional/engineering render of the final hardware.
 - The field photo mosaic uses Unsplash images under the Unsplash License. Credits and source pages are recorded in `ATTRIBUTIONS.md`.
+
+
+## Design craft and attribution
+This interface refinement uses the audit sequence and design principles from **Unslop** by Damir Sokolovsky, adapted under CC BY 4.0: https://github.com/heydamir/unslop
