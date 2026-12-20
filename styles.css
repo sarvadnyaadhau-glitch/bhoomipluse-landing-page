@@ -1015,3 +1015,12 @@ html.js .reveal-item[data-reveal-from="left"].is-visible,html.js .reveal-item[da
 
 .field-section{overflow:clip}
 .founder-section{overflow:clip}
+
+/* Keep scroll-state contrast distinct after the one-time reveal has completed. */
+html.js .field-context-card.reveal-item.is-visible:not(.is-current){opacity:.62}
+html.js .india-point.reveal-item.is-visible:not(.is-current){opacity:.55}
+html.js .founder-timeline li.reveal-item.is-visible:not(.is-current){opacity:.58}
+@media(max-width:760px){
+ .gallery-story:not(.is-horizontal) .gallery-card-main{grid-column:span 2;grid-row:auto}
+ .gallery-story:not(.is-horizontal) .gallery-card-wide{grid-column:span 1}
+}
