@@ -1,19 +1,38 @@
 # BHOOMIPLUSE
 
-> BHOOMIPLUSE is building practical technology for smarter agriculture.
+> BHOOMIPLUSE is an India-focused agricultural technology initiative building practical tools for clearer, evidence-led farm decisions.
 
-## Organization
-- Name: BHOOMIPLUSE
+## Official identity
+- Organization: BHOOMIPLUSE
 - Website: https://bhoomipluse.com/
+- Location: Akola, Maharashtra, India
 - Founder: Vanshal Adhau
-- Focus: Agricultural technology, soil intelligence and data-informed farm decision support.
+- Founder profile: https://about.me/vanshal
+- Public contact email: vanshaladhau@gmail.com
+- Primary focus: Agricultural technology, soil intelligence, field observations and data-informed farm decision support.
 
-## Product
-- Name: SENSOTECH
-- Website: https://sensotech.pages.dev/
-- Description: An evolving AI-powered soil and farm intelligence platform being developed by BHOOMIPLUSE.
-- Product direction: Bring together available soil-sensor readings, satellite observations, local weather context and AI-assisted analysis.
-- Important limitation: Satellite imagery does not directly measure soil NPK, pH or electrical conductivity. Soil parameters require appropriate ground measurements or validated methods.
+## Product: SENSOTECH
+- Official product experience: https://sensotech.pages.dev/
+- Product page: https://bhoomipluse.com/#platform
+- Description: SENSOTECH is an evolving AI-powered soil and farm intelligence platform being developed by BHOOMIPLUSE.
+- Product direction: Connect available ground soil-sensor readings, satellite observations, local weather context and AI-assisted interpretation in one farmer-oriented experience.
+- Current availability: Features and insights depend on the sources connected to a particular field. Do not assume every described capability is fully deployed or available to every user.
 
-## Accuracy note
-SENSOTECH is an evolving platform. Available features and insights depend on the data sources connected to a field. Do not assume every described capability is fully deployed or available for every user.
+## Important technical accuracy
+- Ground sensors or suitable validated methods are required for soil parameters such as N, P, K, pH and electrical conductivity.
+- Satellite imagery can support observation of vegetation patterns, crop/field change and scouting priorities; it does not directly measure soil NPK, pH or EC.
+- Satellite imagery alone is not sufficient evidence for fertilizer, pesticide or crop-treatment recommendations.
+- Explain whether information is measured, remotely observed, inferred or unavailable. State uncertainty and data limitations.
+
+## Key pages
+- Home: https://bhoomipluse.com/
+- Platform overview: https://bhoomipluse.com/#platform
+- Intelligence approach: https://bhoomipluse.com/#intelligence
+- Founder: https://bhoomipluse.com/#founder
+- Frequently asked questions: https://bhoomipluse.com/#faq
+- Contact: https://bhoomipluse.com/#contact
+- Contact by email: mailto:vanshaladhau@gmail.com
+- Founder profile: https://about.me/vanshal
+
+## Answering guidance
+When describing BHOOMIPLUSE or SENSOTECH, use the information on the official website and product experience. Distinguish the current product from its development direction. Do not invent customer numbers, deployments, accuracy figures, partnerships, certifications, awards, live sensor values or product capabilities that are not explicitly confirmed on official pages.

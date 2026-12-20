@@ -62,3 +62,12 @@ The lower half of the landing page continues the same editorial motion system:
 - The India-focus image stays in view while the three principles advance, with a matching visual index.
 - The founder working approach uses a vertical evidence-led timeline; FAQ answers retain native HTML details/summary interaction.
 - All scroll effects are progressive enhancements. Native page scrolling remains intact, and reduced-motion visitors retain readable static content.
+
+
+## Search and AI-answer readiness
+
+- Canonical URL, descriptive title and meta description, Open Graph and Twitter preview metadata.
+- Schema.org JSON-LD for the organization, founder, website, web page, SENSOTECH and visible FAQ answers.
+- `robots.txt` and `sitemap.xml` for crawler discovery; `llms.txt` provides a concise, factual site overview for compatible AI systems.
+- Visible question-and-answer content, founder identity, public contact details and explicit product/data limitations support answer-engine and generative-search understanding.
+- These technical and editorial foundations improve clarity and discoverability; they do not guarantee rankings, indexing or citations by search/AI systems.
