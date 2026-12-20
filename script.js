@@ -28,6 +28,23 @@
     }, { passive: true });
   }
 
+
+  // Load the heavy 3D module dynamically and show a photographic fallback if the CDN or WebGL is unavailable.
+  const sceneRoots = [...document.querySelectorAll('[data-three-scene]')];
+  if (sceneRoots.length) {
+    import('./scene.js').catch(error => {
+      sceneRoots.forEach(root => {
+        root.classList.add('scene-fallback');
+        const note = root.querySelector('.scene-fallback-note');
+        if (note) {
+          note.hidden = false;
+          note.textContent = 'Interactive 3D is unavailable here — showing the field visual instead.';
+        }
+      });
+      console.warn('BHOOMIPLUSE 3D module could not load:', error);
+    });
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
