@@ -398,9 +398,6 @@ function addSatellite(parent) {
 }
 
 function addAtmosphere(scene) {
-  const glow = new THREE.PointLight("#d0e78a", 1.25, 18);
-  glow.position.set(-3, 4, -2);
-  scene.add(glow);
   const warm = new THREE.DirectionalLight("#fff0d5", 3.3);
   warm.position.set(-4, 8, 6);
   warm.castShadow = true;
