@@ -194,6 +194,7 @@
   const farmExperience = document.getElementById('experience');
   const farmStage = document.getElementById('experience-stage');
   const farmVideo = document.getElementById('experience-video');
+  const hasInlineFieldVideoController = Boolean(document.getElementById('field-flow-scroll-controller'));
   const farmSteps = [...document.querySelectorAll('.experience-step')];
   const farmLabels = [...document.querySelectorAll('[data-scene-label]')];
   let farmLastProgress = -1;
@@ -204,7 +205,7 @@
 
   const syncFieldVideo = progress => {
     farmVideoProgress = Math.max(0, Math.min(1, progress));
-    if (!farmVideo || farmStaticMode || farmVideo.readyState < 1 || !Number.isFinite(farmVideo.duration) || farmVideo.duration <= 0) return;
+    if (hasInlineFieldVideoController || !farmVideo || farmStaticMode || farmVideo.readyState < 1 || !Number.isFinite(farmVideo.duration) || farmVideo.duration <= 0) return;
     if (farmVideo.seeking) return;
     const targetTime = Math.min(farmVideo.duration - 0.035, farmVideoProgress * farmVideo.duration);
     if (Math.abs(farmVideo.currentTime - targetTime) > 0.055) {
@@ -231,7 +232,7 @@
   };
 
   const startFieldVideo = () => {
-    if (farmVideoRequested || !farmVideo || farmStaticMode) return;
+    if (hasInlineFieldVideoController || farmVideoRequested || !farmVideo || farmStaticMode) return;
     const streamUrl = farmVideo.dataset.streamSrc;
     if (!streamUrl) {
       farmExperience?.classList.add('video-error');
