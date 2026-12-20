@@ -5,7 +5,7 @@ Premium, responsive website for BHOOMIPLUSE, an Indian agricultural technology i
 ## Experience direction
 
 The current design is a product-led AgTech brand experience:
-- A split editorial hero with real agricultural photography and a product-direction panel.
+- A five-part, scroll-led visual story covering satellite observation, ground sensing, farmer crop photography, mobile field context and the SENSOTECH platform.
 - A SENSOTECH platform story that explains the relationship between ground measurements, remote observations, weather context and AI-assisted interpretation.
 - An accessible interactive data-layer explainer.
 - India-first brand positioning, founder story, FAQ, SEO and structured metadata.
@@ -38,9 +38,9 @@ Photographs are used under the Unsplash License and are representative editorial
 
 
 ## Photography
-- The hero, SENSOTECH platform and India-focus sections use real agricultural photographs with responsive image crops.
-- Photographs are representative editorial imagery, not SENSOTECH hardware renders, customer farms or field-test evidence.
-- Image sources and credits are recorded in `ATTRIBUTIONS.md`.
+- The top of the site uses five scroll-led photographs: Sentinel-1 SAR farmland imagery, a soil probe in the ground, a farmer photographing a crop, a farmer checking a plant with a phone, and an aerial farm view.
+- These are illustrative references, not BHOOMIPLUSE customer farms, SENSOTECH field-test images, final hardware renders or screenshots of the SENSOTECH app.
+- Sources, credits and license links are recorded in `ATTRIBUTIONS.md`.
 
 ## Design craft and attribution
 This interface refinement uses the audit sequence and design principles from **Unslop** by Damir Sokolovsky, adapted under CC BY 4.0: https://github.com/heydamir/unslop
