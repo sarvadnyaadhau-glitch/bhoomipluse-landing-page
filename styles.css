@@ -1012,3 +1012,6 @@ html.js .reveal-item[data-reveal-from="left"].is-visible,html.js .reveal-item[da
  .intel-panel,.field-context-card,.india-point,.founder-timeline li,.gallery-card img,.faq-list details[open] p,.closing:before{animation:none!important;transition:none!important}
  .field-context-card,.india-point,.founder-timeline li{opacity:1;transform:none}.gallery-grid{transform:none!important}
 }
+
+.field-section{overflow:clip}
+.founder-section{overflow:clip}
