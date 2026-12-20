@@ -1,6 +1,5 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const textureLoader = new THREE.TextureLoader();
 textureLoader.setCrossOrigin("anonymous");
@@ -398,22 +397,6 @@ function addSatellite(parent) {
   return satellite;
 }
 
-function addTrees(parent) {
-  const trunk = makeMaterial("#65452c", 0.95);
-  const crownMats = ["#365d36","#476f3e","#5b7d45"].map(color => makeMaterial(color,0.9));
-  const positions = [[-3.1,-1.65],[-3.2,1.35],[3.05,-1.65],[3.15,1.4],[-2.6,2.0],[2.65,2.0]];
-  positions.forEach(([x,z],i) => {
-    addBranch(parent,[x,0.85,z],[x,1.35,z],0.075,trunk,7);
-    for (let j=0;j<3;j++) {
-      const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34 + (j%2)*0.08,2),crownMats[(i+j)%3]);
-      crown.position.set(x + (j-1)*0.13,1.5 + j*0.11,z + (j%2)*0.11);
-      crown.scale.set(1,1.12,0.95);
-      crown.castShadow=true;
-      parent.add(crown);
-    }
-  });
-}
-
 function addAtmosphere(scene) {
   const glow = new THREE.PointLight("#d0e78a", 1.25, 18);
   glow.position.set(-3, 4, -2);
@@ -476,7 +459,6 @@ function buildScene(root, mode) {
   });
 
   addSensor(group,mode==="cutaway"?2.08:2.5,topY,depth/2+0.025);
-  if(mode==="farm") addTrees(group);
 
   const pedestal = new THREE.Mesh(
     new THREE.BoxGeometry(width+0.18,0.085,depth+0.18),
@@ -531,7 +513,6 @@ function buildScene(root, mode) {
   addSoilTextures(soilMaterials,root,renderScene);
 
   return ()=>{
-    io.disconnect();
     ro.disconnect();
     renderer.dispose();
     const disposedTextures=new Set();
