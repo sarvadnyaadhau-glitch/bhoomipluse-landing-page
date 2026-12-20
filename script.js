@@ -326,8 +326,8 @@
   const updateGalleryScroll = () => {
     if (!galleryStory || !galleryPin || !galleryTrack || !galleryStory.classList.contains('is-horizontal')) return;
     const rect = galleryStory.getBoundingClientRect();
-    const travel = Math.max(1, galleryStory.offsetHeight - window.innerHeight);
-    const progress = Math.max(0, Math.min(1, -rect.top / travel));
+    const travel = Math.max(1, galleryStory.offsetHeight - galleryPin.offsetHeight);
+    const progress = Math.max(0, Math.min(1, (92 - rect.top) / travel));
     const maxShift = Math.max(0, galleryTrack.scrollWidth - galleryPin.clientWidth);
     galleryTrack.style.transform = 'translate3d(' + (-maxShift * progress) + 'px,0,0)';
     const count = Math.max(1, galleryTrack.querySelectorAll('.gallery-card').length);
@@ -374,8 +374,8 @@
   window.addEventListener('resize', () => { setGalleryMode(); schedulePageScroll(); }, { passive: true });
 
   const handleMotionPreference = event => {
-    if (!event.matches) return;
     setGalleryMode();
+    if (!event.matches) return;
     revealElements.forEach(element => element.classList.add('is-visible'));
     parallaxNodes.forEach(node => node.style.removeProperty('--scroll-shift'));
     if (progressFill) progressFill.style.transition = 'none';
