@@ -750,3 +750,5 @@ html.js .reveal-item[data-reveal-from="left"].is-visible,html.js .reveal-item[da
  html.js .reveal-item[data-reveal-from="left"],html.js .reveal-item[data-reveal-from="right"]{transform:translate3d(0,16px,0)}
  html.js .reveal-item[data-reveal-from="left"].is-visible,html.js .reveal-item[data-reveal-from="right"].is-visible{transform:translate3d(0,0,0)}
 }
+
+.site-header:not(.site-header--over-banner){background:rgba(244,243,237,.94);border-bottom-color:rgba(32,42,34,.1);backdrop-filter:blur(16px)}
