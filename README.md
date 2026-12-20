@@ -35,3 +35,11 @@ SENSOTECH is described as an evolving platform. All interface visuals are illust
 - Pranav Gavali — young seedling emerging from dark soil.
 
 Photographs are used under the Unsplash License and are representative editorial imagery, not photographs of BHOOMIPLUSE customers, staff or SENSOTECH field tests.
+
+
+## 3D visual layer
+- `scene.js` renders interactive 3D agricultural field and soil cutaway scenes with Three.js.
+- The scenes are generated as real-time WebGL geometry: crops, visible root systems, soil strata, and a conceptual sensor probe.
+- No generated chat image or flattened website screenshot is used as the 3D experience.
+- Three.js is loaded as a pinned browser module from jsDelivr. Browsers without WebGL receive a readable fallback message.
+- Scene labels explicitly mark the visual as conceptual, not live sensor or satellite data.
