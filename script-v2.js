@@ -1,6 +1,9 @@
 (() => {
   document.documentElement.classList.add('js');
 
+  const mobileLayoutQuery = window.matchMedia('(max-width: 760px)');
+  const isMobileLayout = mobileLayoutQuery.matches;
+
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.primary-nav');
   const closeMenu = () => {
@@ -85,7 +88,7 @@
 
   // Reveal each full-screen banner and its copy continuously as the user scrolls.
   const storyBanners = [...document.querySelectorAll('.story-banner')];
-  if (storyBanners.length) {
+  if (storyBanners.length && !isMobileLayout) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let storyFrame = 0;
 
@@ -169,12 +172,14 @@
       revealElements.add(element);
       element.classList.add('reveal-item');
       if (group.from) element.dataset.revealFrom = group.from;
-      if (group.stagger) element.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 85}ms`);
+      if (group.stagger && !isMobileLayout) element.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 85}ms`);
     });
   });
 
   const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if ('IntersectionObserver' in window && !reduceMotionQuery.matches) {
+  if (isMobileLayout) {
+    revealElements.forEach(element => element.classList.add('is-visible'));
+  } else if ('IntersectionObserver' in window && !reduceMotionQuery.matches) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -200,7 +205,7 @@
   let farmLastProgress = -1;
   let farmVideoProgress = 0;
   let farmVideoRequested = false;
-  const farmStaticMode = reduceMotionQuery.matches;
+  const farmStaticMode = reduceMotionQuery.matches || isMobileLayout;
 
   const syncFieldVideo = progress => {
     farmVideoProgress = Math.max(0, Math.min(1, progress));
@@ -264,14 +269,14 @@
   if (farmExperience && farmStage) {
     // Reduced-motion users still get the decoded opening frame; only scroll scrubbing is paused.
     if (farmStaticMode) farmExperience.classList.add('is-static');
-    if ('IntersectionObserver' in window) {
+    if (!isMobileLayout && 'IntersectionObserver' in window) {
       const farmLoader = new IntersectionObserver(entries => {
         if (!entries.some(entry => entry.isIntersecting)) return;
         startFieldVideo();
         farmLoader.disconnect();
       }, { rootMargin: '900px 0px' });
       farmLoader.observe(farmExperience);
-    } else {
+    } else if (!isMobileLayout) {
       startFieldVideo();
     }
     updateFarmSceneProgress();
@@ -362,7 +367,7 @@
 
 
   const progressFill = document.querySelector('.scroll-progress__fill');
-  const parallaxNodes = reduceMotionQuery.matches ? [] : [
+  const parallaxNodes = (reduceMotionQuery.matches || isMobileLayout) ? [] : [
     ...document.querySelectorAll('.showcase-image > img, .india-image > img, .gallery-card > img, .field-section-photo, .intel-panel--layer')
   ];
   parallaxNodes.forEach(node => node.classList.add('parallax-media'));
