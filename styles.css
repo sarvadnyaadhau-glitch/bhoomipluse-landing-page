@@ -1869,3 +1869,13 @@ html.js .founder-timeline li.reveal-item.is-visible:not(.is-current){opacity:.58
 .site-header:not(.site-header--over-banner) .brand-logo{filter:brightness(.48) saturate(1.15)}
 @media(min-width:761px) and (max-width:950px){.site-header .brand-logo{width:150px}.site-header .primary-nav{gap:11px;font-size:11px}.site-header .nav-cta{padding-inline:12px}}
 @media(max-width:760px){.founder-section .founder-content>p:not(.kicker):not(.founder-position):not(.founder-student-meta):not(.founder-lede){font-size:14px}.founder-section .founder-content{margin:0}.site-header .brand-logo{width:min(195px,calc(100vw - 108px))}}
+
+/* Immediate field preview and mobile playback without scroll-seeking. */
+.experience-poster{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none}
+.experience-video{z-index:2;transition:opacity .18s ease}
+.experience-section.has-video .experience-poster{opacity:0}
+.experience-section.video-error .experience-poster,.experience-section.is-static .experience-poster{opacity:1}
+.experience-section.is-static .experience-video{opacity:0}
+.experience-play{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);min-height:44px;padding:12px 20px;border:1px solid #c6df70;border-radius:5px;background:#14281e;color:#e6efc8;font-weight:700;cursor:pointer}
+.experience-play[hidden]{display:none}
+.experience-play:focus-visible{outline:3px solid #fff;outline-offset:4px}
