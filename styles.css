@@ -1879,3 +1879,12 @@ html.js .founder-timeline li.reveal-item.is-visible:not(.is-current){opacity:.58
 .experience-play{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);min-height:44px;padding:12px 20px;border:1px solid #c6df70;border-radius:5px;background:#14281e;color:#e6efc8;font-weight:700;cursor:pointer}
 .experience-play[hidden]{display:none}
 .experience-play:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+/* Native player: no opacity gate, no blocked pointer events, no scroll seeking. */
+.experience-stage .experience-visual{height:auto;min-height:0;max-height:none;aspect-ratio:16/9;background:#102319}
+.experience-scene .experience-video,.experience-section.is-static .experience-scene .experience-video,.experience-section.video-error .experience-scene .experience-video{display:block;opacity:1;pointer-events:auto;object-fit:contain;z-index:3;background:#102319}
+.experience-scene::after{pointer-events:none;z-index:2}
+.scene-topline,.scene-labels,.scene-footnote{pointer-events:none;z-index:4}
+.scene-footnote{display:none}
+.experience-section.video-error .experience-play{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:760px){.experience-stage .experience-visual{width:100%;min-height:0;height:auto;aspect-ratio:16/9}.experience-scene .scene-labels,.experience-scene .scene-topline{display:none}}

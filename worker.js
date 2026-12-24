@@ -1,4 +1,4 @@
-const VIDEO_PATH = "/field-flow.mp4";
+const VIDEO_PATHS = new Set(["/field-flow.mp4", "/field-flow-fast.mp4", "/field-flow-play.mp4"]);
 
 function fullResponse(buffer, sourceHeaders, status = 200) {
   const headers = new Headers(sourceHeaders);
@@ -20,16 +20,16 @@ function rangeNotSatisfiable(sourceHeaders, size) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== VIDEO_PATH || request.method !== "GET") {
+    if (!VIDEO_PATHS.has(url.pathname) || !["GET", "HEAD"].includes(request.method)) {
       return env.ASSETS.fetch(request);
     }
 
-    const rangeHeader = request.headers.get("Range");
+    const rangeHeader = request.method === "GET" ? request.headers.get("Range") : null;
     if (!rangeHeader) {
       const response = await env.ASSETS.fetch(request);
       const headers = new Headers(response.headers);
-      headers.set("Accept-Ranges", "bytes");
-      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+      if (response.ok) { headers.set("Accept-Ranges", "bytes"); headers.set("Content-Type", "video/mp4"); }
+      return new Response(request.method === "HEAD" ? null : response.body, { status: response.status, statusText: response.statusText, headers });
     }
 
     // Static Assets currently answers Range with the full file; slice this small clip into a valid 206.
@@ -60,6 +60,8 @@ export default {
     if (ifRange && etag && ifRange !== etag) return fullResponse(buffer, asset.headers);
 
     const headers = new Headers(asset.headers);
+    headers.set("Content-Type", "video/mp4");
+    headers.delete("Content-Encoding");
     headers.set("Accept-Ranges", "bytes");
     headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
     headers.set("Content-Length", String(end - start + 1));

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=field-fast-1">
+  <link rel="stylesheet" href="/styles.css?v=field-play-2">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BHOOMIPLUSE">
   <meta property="og:locale" content="en_IN">
@@ -348,14 +348,14 @@
 
     <section class="experience-section section-pad" id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <div class="section-label"><span>02 / The intelligence loop</span><span>Scroll to move through the field</span></div>
+        <div class="section-label"><span>02 / The intelligence loop</span><span>Watch how the signals connect</span></div>
         <div class="experience-intro">
           <div><p class="kicker kicker-light">One field · Multiple signals</p><h2 id="experience-title">From the field<br><em>to better context.</em></h2></div>
           <p>Farm intelligence is not one number. It is the careful connection of what can be measured on the ground, observed from above, understood through local conditions and interpreted with evidence.</p>
         </div>
         <div class="experience-stage" id="experience-stage">
           <div class="experience-visual">
-            <div class="experience-scene" aria-hidden="true">
+            <div class="experience-scene">
               <svg class="experience-fallback" viewBox="0 0 900 620" role="presentation" focusable="false">
                 <defs>
                   <linearGradient id="fieldTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78965c"/><stop offset="1" stop-color="#304f35"/></linearGradient>
@@ -374,12 +374,16 @@
                 <circle cx="720" cy="340" r="24" fill="#c6df70" opacity=".9"/><circle cx="720" cy="340" r="44" fill="none" stroke="#c6df70" stroke-width="2" opacity=".42"/>
               </svg>
               <img class="experience-poster" src="/field-flow-poster.webp" alt="" width="640" height="360" decoding="async" loading="eager">
-              <video class="experience-video" id="experience-video" muted playsinline preload="none" disablepictureinpicture tabindex="-1" poster="/field-flow-poster.webp" data-stream-src="/field-flow-fast.mp4" aria-label="Cinematic visualization of ground, satellite, weather and AI farm information"></video>
-              <div class="scene-topline"><span>FIELD SYSTEM / CINEMATIC STUDY</span><span id="field-playback-mode">10 SEC · FIELD VISUALIZATION</span></div>
-              <div class="scene-labels"><span class="is-active" data-scene-label="0">01 / GROUND</span><span data-scene-label="1">02 / SATELLITE</span><span data-scene-label="2">03 / WEATHER</span><span data-scene-label="3">04 / AI</span></div>
-              <div class="scene-footnote"><span class="scene-pulse"></span>CINEMATIC CONCEPT · NOT LIVE FARM DATA</div>
+              <video class="experience-video" id="experience-video" muted playsinline controls loop preload="metadata" poster="/field-flow-poster.webp" aria-label="Cinematic visualization of ground, satellite, weather and AI farm information">
+                <source src="/field-flow-play.mp4" type="video/mp4">
+                <source src="/field-flow.mp4" type="video/mp4">
+                Your browser does not support this video. <a href="/field-flow-play.mp4">Open the video directly</a>.
+              </video>
+              <div class="scene-topline" aria-hidden="true"><span>FIELD SYSTEM / CINEMATIC STUDY</span><span id="field-playback-mode">10 SEC · FIELD VISUALIZATION</span></div>
+              <div class="scene-labels" aria-hidden="true"><span class="is-active" data-scene-label="0">01 / GROUND</span><span data-scene-label="1">02 / SATELLITE</span><span data-scene-label="2">03 / WEATHER</span><span data-scene-label="3">04 / AI</span></div>
+              <div class="scene-footnote" aria-hidden="true"><span class="scene-pulse"></span>CINEMATIC CONCEPT · NOT LIVE FARM DATA</div>
             </div>
-            <button class="experience-play" id="field-video-play" type="button" hidden>Play field video</button>
+            <a class="experience-play" id="field-video-play" href="/field-flow-play.mp4" target="_blank" rel="noopener" hidden>Open video directly ↗</a>
           </div>
           <ol class="experience-steps" aria-label="How SENSOTECH connects farm information">
             <li class="experience-step is-active" data-scene-step="0" aria-current="step"><span class="experience-step-index">01 <i></i> GROUND MEASUREMENTS</span><h3>Start with what<br><em>can be measured.</em></h3><p>Suitable connected sensors can provide selected readings from the field. Reading quality depends on the sensor, installation, calibration and field conditions.</p><span class="experience-step-foot">MEASURED AT THE FIELD · WHEN AVAILABLE</span></li>
@@ -589,7 +593,7 @@
     <div class="container footer-bottom"><span>© <span id="year">2026</span> BHOOMIPLUSE. All rights reserved.</span><span>Built in India.</span><a href="#home">BACK TO TOP ↑</a></div>
   </footer>
 
-  <script src="/script-v2.js?v=field-fast-1" defer></script>
+  <script src="/script-v2.js?v=field-play-2" defer></script>
 
 </body>
 </html>
