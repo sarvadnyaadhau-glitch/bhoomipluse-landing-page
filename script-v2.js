@@ -198,98 +198,97 @@
   // The visual is conceptual; the four chapter descriptions remain the explanatory source.
   const farmExperience = document.getElementById('experience');
   const farmStage = document.getElementById('experience-stage');
-  const farmVideo = document.getElementById('experience-video');
+  const farmCanvas = document.getElementById('experience-scroll-canvas');
   const farmVisual = farmStage?.querySelector('.experience-visual');
-  const farmErrorLink = document.getElementById('field-video-play');
   const farmModeLabel = document.getElementById('field-playback-mode');
   const farmSteps = [...document.querySelectorAll('.experience-step')];
   const farmLabels = [...document.querySelectorAll('[data-scene-label]')];
-  let farmLastProgress = -1;
-  let farmVisible = false;
-  let farmAutoplayAttempted = false;
-  let farmResume = false;
-  const canAutoplayField = () => !reduceMotionQuery.matches && navigator.connection?.saveData !== true;
+  const farmContext = farmCanvas?.getContext('2d');
+  const farmFrameWidth = 480, farmFrameHeight = 270, farmColumns = 4;
+  const farmFramesPerSheet = 20, farmFrameCount = 100, farmSheetCount = 5;
+  const farmSheets = Array(farmSheetCount).fill(null);
+  const farmRequested = new Set();
+  let farmLastProgress = -1, farmProgress = 0, farmDrawn = -1;
+  let farmWarm = false;
+  const farmStaticMode = () => reduceMotionQuery.matches || navigator.connection?.saveData === true || !farmContext;
 
-  const updateFarmSceneProgress = () => {
-    if (!farmStage || !farmSteps.length) return;
-    const rect = farmStage.getBoundingClientRect();
-    const range = Math.max(1, rect.height - window.innerHeight * 0.48);
-    const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.55 - rect.top) / range));
-    if (Math.abs(progress - farmLastProgress) < 0.0015) return;
-    farmLastProgress = progress;
-    const activeIndex = Math.min(farmSteps.length - 1, Math.floor(Math.min(progress, 0.9999) * farmSteps.length));
-    farmSteps.forEach((step, index) => {
-      const active = index === activeIndex;
-      step.classList.toggle('is-active', active);
-      if (active) step.setAttribute('aria-current', 'step');
-      else step.removeAttribute('aria-current');
-    });
+  const paintFarmFrame = () => {
+    if (farmStaticMode() || !farmContext) return;
+    const frame = Math.min(farmFrameCount - 1, Math.max(0, Math.round(farmProgress * (farmFrameCount - 1))));
+    const sheetIndex = Math.floor(frame / farmFramesPerSheet);
+    const sheet = farmSheets[sheetIndex];
+    if (!sheet) { if (farmWarm) loadFarmSheet(sheetIndex, true); return; }
+    if (frame === farmDrawn) return;
+    const tile = frame % farmFramesPerSheet;
+    const x = (tile % farmColumns) * farmFrameWidth;
+    const y = Math.floor(tile / farmColumns) * farmFrameHeight;
+    farmContext.drawImage(sheet, x, y, farmFrameWidth, farmFrameHeight, 0, 0, farmFrameWidth, farmFrameHeight);
+    farmDrawn = frame;
+    farmExperience?.classList.add('has-frames');
   };
-  const updateFarmLabels = () => {
-    if (!farmVideo || !Number.isFinite(farmVideo.duration) || farmVideo.duration <= 0) return;
-    const progress = Math.max(0, Math.min(0.9999, farmVideo.currentTime / farmVideo.duration));
-    const activeIndex = Math.min(farmLabels.length - 1, Math.floor(progress * farmLabels.length));
-    farmLabels.forEach((label, index) => label.classList.toggle('is-active', index === activeIndex));
-  };
-  const updateFarmPlayback = () => {
-    if (!farmVideo) return;
-    const visible = farmVisible && !document.hidden;
-    if (!visible) {
-      if (!farmVideo.paused) { farmResume = true; farmVideo.pause(); }
-      return;
-    }
-    if (!canAutoplayField() || (farmAutoplayAttempted && !farmResume)) return;
-    farmAutoplayAttempted = true;
-    farmResume = false;
-    farmVideo.muted = true;
-    farmVideo.play().catch(() => {
-      // Native controls are always available for a manual play gesture.
-    });
-  };
-  if (farmExperience && farmStage && farmVideo && farmVisual) {
-    farmVideo.muted = true;
-    if (farmModeLabel) farmModeLabel.textContent = '10 SEC · FIELD VIDEO';
-    const showFrame = () => {
-      farmExperience.classList.add('has-video');
-      farmExperience.classList.remove('video-error');
-      if (farmErrorLink) farmErrorLink.hidden = true;
+  const loadFarmSheet = (index, priority = false) => {
+    if (index < 0 || index >= farmSheetCount || farmRequested.has(index) || farmStaticMode()) return;
+    farmRequested.add(index);
+    const image = new Image();
+    image.decoding = 'async';
+    image.fetchPriority = priority ? 'high' : 'low';
+    image.onload = () => {
+      farmSheets[index] = image;
+      paintFarmFrame();
     };
-    farmVideo.addEventListener('loadeddata', showFrame);
-    farmVideo.addEventListener('playing', () => {
-      farmAutoplayAttempted = true;
-      showFrame();
-    });
-    farmVideo.addEventListener('timeupdate', updateFarmLabels);
-    farmVideo.addEventListener('error', () => {
-      farmExperience.classList.add('video-error');
-      if (farmErrorLink) farmErrorLink.hidden = false;
-    });
-    if (farmVideo.readyState >= 2) showFrame();
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        farmVisible = entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.05);
-        updateFarmPlayback();
-      }, { threshold: [0, 0.05] });
-      observer.observe(farmVisual);
-      const warm = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting) || !canAutoplayField()) return;
-        farmVideo.preload = 'auto';
-        warm.disconnect();
-      }, { rootMargin: '1800px 0px' });
-      warm.observe(farmVisual);
-    } else {
-      const checkVisibility = () => {
-        const rect = farmVisual.getBoundingClientRect();
-        farmVisible = rect.bottom > 0 && rect.top < window.innerHeight;
-        updateFarmPlayback();
-      };
-      window.addEventListener('scroll', checkVisibility, { passive: true });
-      checkVisibility();
+    image.onerror = () => {
+      // Keep the original poster/last complete frame instead of showing a blank canvas.
+      farmRequested.delete(index);
+    };
+    image.src = '/assets/field-scroll-' + String(index + 1).padStart(2, '0') + '.webp';
+  };
+  const warmFarmFrames = () => {
+    if (farmWarm || farmStaticMode()) return;
+    farmWarm = true;
+    const first = Math.min(farmSheetCount - 1, Math.floor(Math.round(farmProgress * (farmFrameCount - 1)) / farmFramesPerSheet));
+    loadFarmSheet(first, true);
+    for (let index = 0; index < farmSheetCount; index++) if (index !== first) loadFarmSheet(index);
+  };
+  const updateFarmMode = () => {
+    const still = farmStaticMode();
+    farmExperience?.classList.toggle('is-static', still);
+    if (farmModeLabel) farmModeLabel.textContent = still ? 'FIELD PREVIEW' : 'SCROLL TO EXPLORE';
+  };
+  const updateFarmSceneProgress = () => {
+    if (!farmStage || !farmSteps.length || !farmVisual) return;
+    const rect = farmStage.getBoundingClientRect();
+    const visualRect = farmVisual.getBoundingClientRect();
+    const pinTop = parseFloat(getComputedStyle(farmVisual).top) || 0;
+    const travel = Math.max(1, rect.height - visualRect.height);
+    const progress = Math.max(0, Math.min(1, (pinTop - rect.top) / travel));
+    farmProgress = progress;
+    if (!farmStaticMode() && rect.top < window.innerHeight + 1600 && rect.bottom > -1600) warmFarmFrames();
+    if (Math.abs(progress - farmLastProgress) >= 0.0015) {
+      farmLastProgress = progress;
+      const activeIndex = Math.min(farmSteps.length - 1, Math.floor(Math.min(progress, 0.9999) * farmSteps.length));
+      farmSteps.forEach((step, index) => {
+        const active = index === activeIndex;
+        step.classList.toggle('is-active', active);
+        if (active) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+      });
+      farmLabels.forEach((label, index) => label.classList.toggle('is-active', index === activeIndex));
     }
-    document.addEventListener('visibilitychange', updateFarmPlayback);
+    paintFarmFrame();
+  };
+  if (farmExperience && farmStage && farmCanvas && farmVisual) {
+    updateFarmMode();
+    if ('IntersectionObserver' in window) {
+      const warm = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting) || farmStaticMode()) return;
+        warmFarmFrames();
+        warm.disconnect();
+      }, { rootMargin: '2200px 0px' });
+      warm.observe(farmVisual);
+    } else warmFarmFrames();
     reduceMotionQuery.addEventListener?.('change', () => {
-      if (reduceMotionQuery.matches) farmVideo.pause();
-      else updateFarmPlayback();
+      updateFarmMode();
+      if (!farmStaticMode()) { warmFarmFrames(); paintFarmFrame(); }
     });
     updateFarmSceneProgress();
   }

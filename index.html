@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=field-play-2">
+  <link rel="stylesheet" href="/styles.css?v=field-scroll-3">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BHOOMIPLUSE">
   <meta property="og:locale" content="en_IN">
@@ -348,7 +348,7 @@
 
     <section class="experience-section section-pad" id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <div class="section-label"><span>02 / The intelligence loop</span><span>Watch how the signals connect</span></div>
+        <div class="section-label"><span>02 / The intelligence loop</span><span>Scroll to explore the field</span></div>
         <div class="experience-intro">
           <div><p class="kicker kicker-light">One field · Multiple signals</p><h2 id="experience-title">From the field<br><em>to better context.</em></h2></div>
           <p>Farm intelligence is not one number. It is the careful connection of what can be measured on the ground, observed from above, understood through local conditions and interpreted with evidence.</p>
@@ -374,16 +374,11 @@
                 <circle cx="720" cy="340" r="24" fill="#c6df70" opacity=".9"/><circle cx="720" cy="340" r="44" fill="none" stroke="#c6df70" stroke-width="2" opacity=".42"/>
               </svg>
               <img class="experience-poster" src="/field-flow-poster.webp" alt="" width="640" height="360" decoding="async" loading="eager">
-              <video class="experience-video" id="experience-video" muted playsinline controls loop preload="metadata" poster="/field-flow-poster.webp" aria-label="Cinematic visualization of ground, satellite, weather and AI farm information">
-                <source src="/field-flow-play.mp4" type="video/mp4">
-                <source src="/field-flow.mp4" type="video/mp4">
-                Your browser does not support this video. <a href="/field-flow-play.mp4">Open the video directly</a>.
-              </video>
-              <div class="scene-topline" aria-hidden="true"><span>FIELD SYSTEM / CINEMATIC STUDY</span><span id="field-playback-mode">10 SEC · FIELD VISUALIZATION</span></div>
+              <canvas class="experience-scroll-canvas" id="experience-scroll-canvas" width="480" height="270" role="img" aria-label="Scroll-controlled visualization of soil, satellite, weather and AI farm information"></canvas>
+              <div class="scene-topline" aria-hidden="true"><span>FIELD SYSTEM / CINEMATIC STUDY</span><span id="field-playback-mode">SCROLL TO EXPLORE</span></div>
               <div class="scene-labels" aria-hidden="true"><span class="is-active" data-scene-label="0">01 / GROUND</span><span data-scene-label="1">02 / SATELLITE</span><span data-scene-label="2">03 / WEATHER</span><span data-scene-label="3">04 / AI</span></div>
               <div class="scene-footnote" aria-hidden="true"><span class="scene-pulse"></span>CINEMATIC CONCEPT · NOT LIVE FARM DATA</div>
             </div>
-            <a class="experience-play" id="field-video-play" href="/field-flow-play.mp4" target="_blank" rel="noopener" hidden>Open video directly ↗</a>
           </div>
           <ol class="experience-steps" aria-label="How SENSOTECH connects farm information">
             <li class="experience-step is-active" data-scene-step="0" aria-current="step"><span class="experience-step-index">01 <i></i> GROUND MEASUREMENTS</span><h3>Start with what<br><em>can be measured.</em></h3><p>Suitable connected sensors can provide selected readings from the field. Reading quality depends on the sensor, installation, calibration and field conditions.</p><span class="experience-step-foot">MEASURED AT THE FIELD · WHEN AVAILABLE</span></li>
@@ -392,7 +387,7 @@
             <li class="experience-step" data-scene-step="3"><span class="experience-step-index">04 <i></i> AI-ASSISTED ANALYSIS</span><h3>Connect the evidence.<br><em>Keep its limits visible.</em></h3><p>SENSOTECH is being developed to bring available signals into one view and support interpretation—without presenting estimates as measured facts or filling gaps with invented readings.</p><a class="experience-step-link" href="https://sensotech.pages.dev/" target="_blank" rel="noopener noreferrer">Explore the current SENSOTECH experience <span aria-hidden="true">↗</span></a></li>
           </ol>
         </div>
-        <p class="experience-disclaimer">The cinematic video is a conceptual visualization of the information layers. It is not a live satellite map, a farm-specific digital twin, a final sensor design or a display of real measurements.</p>
+        <p class="experience-disclaimer">The scroll-controlled cinematic animation is a conceptual visualization of the information layers. It is not a live satellite map, a farm-specific digital twin, a final sensor design or a display of real measurements.</p>
       </div>
     </section>
 
@@ -593,7 +588,7 @@
     <div class="container footer-bottom"><span>© <span id="year">2026</span> BHOOMIPLUSE. All rights reserved.</span><span>Built in India.</span><a href="#home">BACK TO TOP ↑</a></div>
   </footer>
 
-  <script src="/script-v2.js?v=field-play-2" defer></script>
+  <script src="/script-v2.js?v=field-scroll-3" defer></script>
 
 </body>
 </html>

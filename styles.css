@@ -1888,3 +1888,14 @@ html.js .founder-timeline li.reveal-item.is-visible:not(.is-current){opacity:.58
 .scene-footnote{display:none}
 .experience-section.video-error .experience-play{display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:760px){.experience-stage .experience-visual{width:100%;min-height:0;height:auto;aspect-ratio:16/9}.experience-scene .scene-labels,.experience-scene .scene-topline{display:none}}
+
+/* Scroll-driven image sequence: no native media controls or autoplay. */
+.experience-stage .experience-visual{position:sticky;top:104px;align-self:start;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;background:#102319;isolation:isolate}
+.experience-scroll-canvas{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;opacity:0}
+.experience-section.has-frames:not(.is-static) .experience-scroll-canvas{opacity:1}
+.experience-section.has-frames:not(.is-static) .experience-poster{opacity:0}
+.experience-section.is-static .experience-scroll-canvas{opacity:0}
+.experience-section.is-static .experience-poster{opacity:1}
+.scene-topline,.scene-labels{pointer-events:none}
+@media(max-width:760px){.experience-stage .experience-visual{position:sticky;top:80px;z-index:5;flex-shrink:0;align-self:flex-start;width:100%;aspect-ratio:16/9}.experience-stage .experience-steps{position:relative;z-index:1}.experience-section.is-static .experience-visual{position:relative;top:auto}.experience-stage .experience-step{min-height:0;padding:26px 0 30px}}
+@media(prefers-reduced-motion:reduce){.experience-stage .experience-visual{position:relative;top:auto}.experience-scroll-canvas{opacity:0!important}.experience-poster{opacity:1!important}}
