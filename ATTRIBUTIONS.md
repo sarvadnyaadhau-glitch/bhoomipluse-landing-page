@@ -18,6 +18,8 @@ Photographs are representative editorial imagery. They are not BHOOMIPLUSE custo
 
 ## Scroll-led story photographs
 
+Local WebP copies of the photographs have been resized and recompressed for web delivery. The soil probe image retains the CC BY-SA 4.0 license.
+
 - Sentinel Hub (Monja Šebela), "Agricultural fields with SAR, Burke, Australia" — Sentinel-1 GRD+ radar image containing modified Copernicus Sentinel data (2021), processed by Sentinel Hub. Licensed CC BY 2.0. Attribution: "Contains modified Copernicus Sentinel data 2021, processed by Sentinel Hub." Source: https://commons.wikimedia.org/wiki/File:Agricultural_fields_with_SAR,_Burke,_Australia_(52240120022).png · License: https://creativecommons.org/licenses/by/2.0/
 - PhysicsScotland, "Soil Probe - Moisture, Temperature & Light" — soil probe shown inserted into the ground. Licensed CC BY-SA 4.0. Source: https://commons.wikimedia.org/wiki/File:Soil_Probe_-_Moisture,_Temperature_%26_Light.jpg · License: https://creativecommons.org/licenses/by-sa/4.0/
 - Atharva Whaval, "Person holding a smartphone capturing a lush green field" — Pexels License. Source: https://www.pexels.com/photo/a-person-holding-a-smartphone-while-taking-pictures-of-a-rice-field-8316300/

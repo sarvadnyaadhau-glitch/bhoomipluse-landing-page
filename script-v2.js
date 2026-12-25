@@ -26,9 +26,7 @@
     document.addEventListener('click', event => {
       if (nav.classList.contains('open') && !nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
     });
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 760) closeMenu();
-    }, { passive: true });
+    mobileLayoutQuery.addEventListener?.('change', closeMenu);
   }
 
 
@@ -49,6 +47,20 @@
 
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
+
+  const deferredBackgrounds = document.querySelectorAll('[data-defer-background]');
+  if ('IntersectionObserver' in window) {
+    const backgroundObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('background-ready');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '600px 0px' });
+    deferredBackgrounds.forEach(section => backgroundObserver.observe(section));
+  } else {
+    deferredBackgrounds.forEach(section => section.classList.add('background-ready'));
+  }
 
   // Accessible interactive explainer: this is product education, not live farm data.
   const tabs = [...document.querySelectorAll('.intel-tab')];
@@ -203,14 +215,14 @@
   const farmModeLabel = document.getElementById('field-playback-mode');
   const farmSteps = [...document.querySelectorAll('.experience-step')];
   const farmLabels = [...document.querySelectorAll('[data-scene-label]')];
-  const farmContext = farmCanvas?.getContext('2d');
+  let farmContext;
   const farmFrameWidth = 480, farmFrameHeight = 270, farmColumns = 4;
   const farmFramesPerSheet = 20, farmFrameCount = 100, farmSheetCount = 5;
   const farmSheets = Array(farmSheetCount).fill(null);
   const farmRequested = new Set();
   let farmLastProgress = -1, farmProgress = 0, farmDrawn = -1;
   let farmWarm = false;
-  const farmStaticMode = () => reduceMotionQuery.matches || navigator.connection?.saveData === true || !farmContext;
+  const farmStaticMode = () => mobileLayoutQuery.matches || reduceMotionQuery.matches || navigator.connection?.saveData === true;
 
   const paintFarmFrame = () => {
     if (farmStaticMode() || !farmContext) return;
@@ -227,7 +239,7 @@
     farmExperience?.classList.add('has-frames');
   };
   const loadFarmSheet = (index, priority = false) => {
-    if (index < 0 || index >= farmSheetCount || farmRequested.has(index) || farmStaticMode()) return;
+    if (index < 0 || index >= farmSheetCount || farmRequested.has(index) || farmStaticMode() || !farmContext) return;
     farmRequested.add(index);
     const image = new Image();
     image.decoding = 'async';
@@ -250,19 +262,19 @@
     for (let index = 0; index < farmSheetCount; index++) if (index !== first) loadFarmSheet(index);
   };
   const updateFarmMode = () => {
-    const still = farmStaticMode();
+    const still = farmStaticMode() || !farmContext;
     farmExperience?.classList.toggle('is-static', still);
     if (farmModeLabel) farmModeLabel.textContent = still ? 'FIELD PREVIEW' : 'SCROLL TO EXPLORE';
   };
   const updateFarmSceneProgress = () => {
-    if (!farmStage || !farmSteps.length || !farmVisual) return;
+    if (farmStaticMode() || !farmContext || !farmStage || !farmSteps.length || !farmVisual) return;
     const rect = farmStage.getBoundingClientRect();
     const visualRect = farmVisual.getBoundingClientRect();
     const pinTop = parseFloat(getComputedStyle(farmVisual).top) || 0;
     const travel = Math.max(1, rect.height - visualRect.height);
     const progress = Math.max(0, Math.min(1, (pinTop - rect.top) / travel));
     farmProgress = progress;
-    if (!farmStaticMode() && rect.top < window.innerHeight + 1600 && rect.bottom > -1600) warmFarmFrames();
+    if (!farmStaticMode() && rect.top < window.innerHeight + 600 && rect.bottom > -600) warmFarmFrames();
     if (Math.abs(progress - farmLastProgress) >= 0.0015) {
       farmLastProgress = progress;
       const activeIndex = Math.min(farmSteps.length - 1, Math.floor(Math.min(progress, 0.9999) * farmSteps.length));
@@ -277,20 +289,14 @@
     paintFarmFrame();
   };
   if (farmExperience && farmStage && farmCanvas && farmVisual) {
-    updateFarmMode();
-    if ('IntersectionObserver' in window) {
-      const warm = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting) || farmStaticMode()) return;
-        warmFarmFrames();
-        warm.disconnect();
-      }, { rootMargin: '2200px 0px' });
-      warm.observe(farmVisual);
-    } else warmFarmFrames();
-    reduceMotionQuery.addEventListener?.('change', () => {
+    const syncFarmMode = () => {
+      if (!farmStaticMode()) farmContext ??= farmCanvas.getContext('2d');
       updateFarmMode();
-      if (!farmStaticMode()) { warmFarmFrames(); paintFarmFrame(); }
-    });
-    updateFarmSceneProgress();
+      updateFarmSceneProgress();
+    };
+    syncFarmMode();
+    mobileLayoutQuery.addEventListener?.('change', syncFarmMode);
+    reduceMotionQuery.addEventListener?.('change', syncFarmMode);
   }
 
   // Scroll-led source explorer: the pinned panel follows the source chapter in view.
@@ -379,7 +385,7 @@
 
   const progressFill = document.querySelector('.scroll-progress__fill');
   const parallaxNodes = (reduceMotionQuery.matches || isMobileLayout) ? [] : [
-    ...document.querySelectorAll('.showcase-image > img, .india-image > img, .gallery-card > img, .field-section-photo, .intel-panel--layer')
+    ...document.querySelectorAll('.showcase-image img, .india-image img, .gallery-card img, .field-section-photo, .intel-panel--layer')
   ];
   parallaxNodes.forEach(node => node.classList.add('parallax-media'));
 
@@ -404,12 +410,11 @@
     });
   };
   const schedulePageScroll = () => {
-    if (pageScrollFrame) return;
+    if (mobileLayoutQuery.matches || pageScrollFrame) return;
     pageScrollFrame = window.requestAnimationFrame(updatePageScroll);
   };
-  updatePageScroll();
+  schedulePageScroll();
   window.addEventListener('scroll', schedulePageScroll, { passive: true });
-  window.addEventListener('resize', schedulePageScroll, { passive: true });
   window.addEventListener('resize', () => { setGalleryMode(); schedulePageScroll(); }, { passive: true });
 
   const handleMotionPreference = event => {
