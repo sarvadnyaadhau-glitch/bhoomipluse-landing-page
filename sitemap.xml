@@ -2,8 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bhoomipluse.com/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://bhoomipluse.com/guides/farm-intelligence/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://bhoomipluse.com/guides/soil-sensors/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://bhoomipluse.com/guides/satellite-crop-monitoring/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://bhoomipluse.com/hi/farm-intelligence/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://bhoomipluse.com/mr/farm-intelligence/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
